@@ -5,7 +5,7 @@ Reads editor/data/base.php (start texts) and, if given, an edits.php from the
 hosted editor, merges them the same way the editor does, and writes:
 
   texts/content.json      merged pages and blocks (HTML per block)
-  texts/pages/*.md        one Markdown file per page, for reading and diffs
+  texts/pages/*.html      one HTML file per page (same HTML as the editor), for reading and diffs
 
 Usage:
   python3 tools/export_texts.py                     # base texts only
@@ -13,9 +13,7 @@ Usage:
 """
 import html
 import json
-import re
 import sys
-from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,62 +26,24 @@ def read_guarded(path):
     return json.loads(raw.split("\n", 1)[1]) if "\n" in raw else None
 
 
-class ToMarkdown(HTMLParser):
-    PREFIX = {"h2": "## ", "h3": "### ", "h6": "###### "}
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.lines, self.cur, self.list_depth = [], "", 0
-
-    def flush(self):
-        if self.cur.strip():
-            self.lines.append(self.cur.rstrip())
-        self.cur = ""
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("p", "h2", "h3", "h6"):
-            self.flush()
-            self.cur = self.PREFIX.get(tag, "")
-        elif tag == "li":
-            self.flush()
-            self.cur = "- "
-        elif tag in ("ul", "ol"):
-            self.flush()
-        elif tag in ("strong", "b"):
-            self.cur += "**"
-        elif tag in ("em", "i"):
-            self.cur += "*"
-        elif tag == "u":
-            self.cur += "<u>"
-        elif tag == "br":
-            self.cur += "  \n"
-
-    def handle_endtag(self, tag):
-        if tag in ("p", "h2", "h3", "h6", "li", "ul", "ol"):
-            self.flush()
-        elif tag in ("strong", "b"):
-            self.cur += "**"
-        elif tag in ("em", "i"):
-            self.cur += "*"
-        elif tag == "u":
-            self.cur += "</u>"
-
-    def handle_data(self, data):
-        self.cur += re.sub(r"\s+", " ", data)
-
-
-def to_md(text):
-    if "<" not in text:  # plain/markdown text
-        return text.strip()
-    p = ToMarkdown()
-    p.feed(text)
-    p.flush()
-    out = []
-    for line in p.lines:
-        if out and not (line.startswith("- ") and out[-1].startswith("- ")):
-            out.append("")
-        out.append(line)
-    return "\n".join(out)
+def page_html(p, titles):
+    e = html.escape
+    out = [f"<h1>{e(p['title'])}</h1>"]
+    if p["parent"]:
+        out.append(f'<p class="meta">Parent: {e(titles.get(p["parent"], p["parent"]))}</p>')
+    if p["note"]:
+        out.append(f'<p class="note">{e(p["note"])}</p>')
+    for b in p["blocks"]:
+        out.append(f'<section id="{e(b["id"])}"><p class="lab">{e(b["label"])}</p>\n{b["text"]}')
+        if b["files"]:
+            out.append(f'<p class="meta">Attachments: {e(", ".join(b["files"]))}</p>')
+        out.append("</section>")
+    body = "\n".join(out)
+    return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{e(p["title"])} – GTG Website-Texte</title>\n'
+            '<style>body{font-family:Figtree,Arial,sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.5}'
+            '.lab,.meta{color:#888;font-size:.85em;margin:2em 0 .3em}.note{background:#fff6b8;padding:.5em .8em}'
+            'h6{color:#888;font-size:.8em;margin:1em 0 0}section{border-top:1px solid #ddd}</style></head>\n'
+            f"<body>\n{body}\n</body></html>\n")
 
 
 def merge(pages, edits):
@@ -118,20 +78,11 @@ def main():
         json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pdir = OUT / "pages"
     pdir.mkdir(exist_ok=True)
-    for old in pdir.glob("*.md"):
+    for old in [*pdir.glob("*.md"), *pdir.glob("*.html")]:
         old.unlink()
     titles = {p["id"]: p["title"] for p in merged}
     for i, p in enumerate(merged, 1):
-        md = [f"# {p['title']}", ""]
-        if p["parent"]:
-            md += [f"Parent: {titles.get(p['parent'], p['parent'])}", ""]
-        if p["note"]:
-            md += [f"> Note: {p['note']}", ""]
-        for b in p["blocks"]:
-            md += [f"<!-- block: {b['id']} -->", f"## [{b['label']}]", "", to_md(b["text"]), ""]
-            if b["files"]:
-                md += ["Attachments: " + ", ".join(b["files"]), ""]
-        (pdir / f"{i:02d}-{p['id']}.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
+        (pdir / f"{i:02d}-{p['id']}.html").write_text(page_html(p, titles), encoding="utf-8")
     print(f"{len(merged)} pages, {sum(len(p['blocks']) for p in merged)} blocks -> {OUT}")
 
 

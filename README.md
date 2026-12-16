@@ -8,9 +8,9 @@ Die aktuelle One-Page-Seite (gtg.eu) liegt im Repo `mhvogele/gtg-landingpage`.
 
 | Ordner | Was |
 |---|---|
-| `texts/content.json` | Alle Seiten und Textblöcke (HTML je Block), 22 Seiten nach Sitemap |
-| `texts/pages/*.md` | Dieselben Texte als Markdown, eine Datei pro Seite (zum Lesen und für Diffs) |
-| `editor/` | PHP-Editor „GTG Website-Texte“ zum Selbst-Hosten (Anleitung: `editor/README.md`) |
+| `texts/content.json` | Alle Seiten und Textblöcke, als HTML wie im Editor gespeichert, 22 Seiten nach Sitemap |
+| `texts/pages/*.html` | Dieselben Texte als HTML, eine Datei pro Seite (im Browser lesbar, für Diffs) |
+| `editor/` | WYSIWYG-Editor „GTG Website-Texte“ (PHP) zum Selbst-Hosten, kein Markdown (Anleitung: `editor/README.md`) |
 | `tools/export_texts.py` | Erzeugt `texts/` aus `editor/data/base.php`, optional plus `edits.php` vom Server |
 
 Seiten: Home, What we do, Products & Applications, Automotive, Glazing, Industrial, How we work, Technology, Engineering, What's ahead, Innovation, Who we are, Standorte (Gundelfingen, Dunavarsány, Hannover, Location XYZ), Career, Job page (Template), Imprint, Data Security, Whistleblower System, Terms & Conditions.
