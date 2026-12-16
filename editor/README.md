@@ -64,6 +64,6 @@ Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
 | `data/files/` | Hochgeladene Anhänge (entsteht automatisch) |
 | `.user.ini` | Upload-Limit 25 MB |
 | `commissioner-latin.woff2` | Schrift (Commissioner, OFL) |
-| `vogele-v.svg` | VOGELE-Logo (V) |
+| `vogele-v.svg`, `vogele-v-schwarz.svg` | VOGELE-V weiß (Oberfläche) und schwarz (Favicon, PDF) |
 
 **Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup.

@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Website-Texte GTG · VOGELE</title>
-<link rel="icon" href="vogele-v.svg" type="image/svg+xml">
+<link rel="icon" href="vogele-v-schwarz.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Commissioner;src:url(commissioner-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* VOGELE / V-SPACE: dunkler Raum, weiße Projektionsflächen, Commissioner, nur Schwarz-Weiß-Grau */
@@ -14,7 +14,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .blk :focus-visible,.addbox :focus-visible,.chg :focus-visible,.intro :focus-visible{outline-color:var(--ink)}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,16px);background:#000;color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff14}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:.01em;line-height:1.15}
-.logo img{width:40px;height:40px;display:block;border-radius:0}
+.logo img{width:36px;height:36px;display:block}
 .logo .gtg{width:68px;height:32px;display:block;color:#fff;flex:none}.logo .wm{font-weight:900;font-size:22px;letter-spacing:.06em}.logo .x{font-weight:300;font-size:24px;color:var(--y);margin:0 2px}
 .logo small{display:block;font-weight:400;font-size:12px;color:var(--onmut);letter-spacing:.04em}
 .top .sp{flex:1}
@@ -100,7 +100,7 @@ label.l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
 .diff .ct h2{font-size:18px}.diff .ct h3{font-size:15px}
 /* Anmeldung: Startscreen im Raum */
 .gate{max-width:520px;margin:10vh auto;padding:0 20px}
-.gate .marks{display:flex;align-items:center;gap:22px;margin:0 0 30px}.gate .mark{width:76px;height:76px;display:block;border-radius:0;box-shadow:0 18px 50px #000}.gate .gtg{width:110px;height:52px;color:#fff}.gate .wm{font-weight:900;font-size:34px;letter-spacing:.06em;color:#fff}.gate .x{font-weight:300;font-size:36px;color:var(--y)}.gate .marks{gap:16px}
+.gate .marks{display:flex;align-items:center;gap:22px;margin:0 0 30px}.gate .mark{width:68px;height:68px;display:block}.gate .gtg{width:110px;height:52px;color:#fff}.gate .wm{font-weight:900;font-size:34px;letter-spacing:.06em;color:#fff}.gate .x{font-weight:300;font-size:36px;color:var(--y)}.gate .marks{gap:16px}
 .gate>p{color:var(--onmut)}
 #lerr{color:var(--ink)!important;font-weight:700}
 select.mob{display:none}
@@ -430,7 +430,7 @@ p{margin:0 0 2mm}ul,ol{margin:1mm 0 2mm;padding-left:5mm}li{margin:0 0 1mm}
 h2,h3,h6{break-after:avoid}
 .open{background:#fbf59c;padding:0 1px}.att{font-size:8pt;color:#6f7070}
 </style></head><body><svg width="0" height="0" style="position:absolute">${gtg}</svg>
-<div class="cover"><div class="logos"><img src="${base}vogele-v.svg" alt=""><b class="wm">VOGELE</b><span class="x">×</span><svg><use href="#gtg-logo"/></svg></div>
+<div class="cover"><div class="logos"><img src="${base}vogele-v-schwarz.svg" alt=""><b class="wm">VOGELE</b><span class="x">×</span><svg><use href="#gtg-logo"/></svg></div>
 <div><div class="line"></div><h1>GTG Group<br>Website-Texte</h1><p>Stand ${day} · ${PAGES.length} Seiten</p></div></div>${pages}</body></html>`;
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(f);
