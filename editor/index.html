@@ -459,7 +459,7 @@ async function refresh(force){
 function showLogin(msg){
   PAGES = []; editing = null; adding = null;
   $('#app').hidden = true; $('#tools').hidden = true; $('#gate').hidden = false; status('');
-  $('#gate').innerHTML = `<div class="marks" role="img" aria-label="VOGELE × GTG"><img class="mark" src="vogele-v.svg" alt=""><span class="wm">VOGELE</span><span class="x">×</span><svg class="gtg" aria-hidden="true"><use href="#gtg-logo"/></svg></div><h1>Website-Texte</h1><p>Texte für die Website der GTG Group – bitte mit Benutzername und Passwort anmelden.</p>
+  $('#gate').innerHTML = `<h1>Website-Texte</h1><p>Texte für die Website der GTG Group – bitte mit Benutzername und Passwort anmelden.</p>
     <form id="login" class="addbox"><label class="l" for="lu">Benutzername</label><input class="fld" id="lu" autocomplete="username" required>
     <label class="l" for="lp">Passwort</label><input class="fld" id="lp" type="password" autocomplete="current-password" required>
     <button class="btn y2" type="submit">Anmelden</button> <span id="lerr" role="alert" style="margin-left:8px">${msg?esc(msg):''}</span></form>`;
