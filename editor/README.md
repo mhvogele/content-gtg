@@ -42,8 +42,10 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 - **+ Neuen Block hinzufügen** am Seitenende legt einen zusätzlichen Block an.
 - **Block entfernen** blendet einen Block aus; **Wiederherstellen** holt ihn zurück.
 - **Änderungen** zeigt alle Änderungen mit Vorher/Nachher.
-- **Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
-- **PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
+- Text, der vom Originaltext abweicht, ist gelb unterlegt, neue Blöcke haben links einen gelben Strich. Abschaltbar über „Änderungen markieren“ unter dem Seitentitel.
+- Links in der Navigation führt „Diagramm ↗“ zur Sitemap in Octopus.
+- **Export ▾ → Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
+- **Export ▾ → PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
 - Wenn zwei Personen denselben Block gleichzeitig bearbeiten, warnt der Editor den Zweiten, statt still zu überschreiben.
 
 Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
