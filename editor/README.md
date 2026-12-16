@@ -26,7 +26,7 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 
 - Ohne Anmeldung liefert die Seite keine Texte aus und nimmt keine Änderungen an. Falsche Passwörter werden verzögert beantwortet.
 - Die Anmeldung gilt bis zum Schließen des Browsers oder bis **Abmelden** (Session-Cookie, nur für diesen Ordner, HttpOnly, SameSite=Strict).
-- Im Änderungsprotokoll steht der Benutzer (`gtg` oder `vogele`) und, falls oben eingetragen, der Name der Person, z. B. „Anna Muster (gtg)“.
+- Im Änderungsprotokoll steht der angemeldete Benutzer (`gtg` oder `vogele`).
 - Gespeicherte Texte werden auf dem Server bereinigt (nur Absätze, Überschriften, Listen, Fett/Kursiv/Unterstrichen). Anhänge sind nur nach Anmeldung abrufbar; erlaubt sind nur Bilder, PDF und Word.
 - Die Daten in `data/` sind als `.php`-Dateien mit Sperrkopf gespeichert und zusätzlich per `.htaccess` gesperrt. Sie sind also auch auf nginx-Servern nicht direkt abrufbar.
 - Seiten sind auf `noindex` gesetzt; `robots.txt` sperrt Suchmaschinen.
@@ -36,13 +36,14 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 ## Bedienung
 
 - Links eine Seite wählen, bei einem Block **Bearbeiten**, Text direkt im Editor ändern, **Speichern** (oder Strg/⌘ + Enter).
-- Werkzeugleiste: **Fett**, *Kursiv*, Unterstrichen, Kicker (kleine Zeile über der Headline), Headline, Zwischenüberschrift, Absatz, Aufzählung, Rückgängig. Eingefügter Text aus Word oder E-Mails wird als reiner Text übernommen, damit keine fremden Formate hineinkommen.
+- Werkzeugleiste: **Fett**, *Kursiv*, Unterstrichen, Kicker (kleine Zeile über der Headline), Headline, Zwischenüberschrift, Absatz, Aufzählung, Rückgängig/Wiederholen (Strg+Z / Strg+Y). Eingefügter Text aus Word oder E-Mails wird als reiner Text übernommen, damit keine fremden Formate hineinkommen.
 - **+ Datei anhängen** an jedem Block: Bilder (JPG, PNG, GIF, WebP), PDF und Word (DOC, DOCX), bis 25 MB pro Datei. Bilder erscheinen als Vorschau, Dokumente als Download.
-- Oben rechts optional den eigenen Namen eintragen; er wird zusätzlich zum Benutzer gespeichert.
+- **↶ / Strg+Z** (außerhalb des Textfelds) nimmt die zuletzt gespeicherten Änderungen dieser Sitzung Schritt für Schritt zurück. Unter **Änderungen** lässt sich bei jedem Eintrag der Stand davor wiederherstellen.
 - **+ Neuen Block hinzufügen** am Seitenende legt einen zusätzlichen Block an.
 - **Block entfernen** blendet einen Block aus; **Wiederherstellen** holt ihn zurück.
 - **Änderungen** zeigt alle Änderungen mit Vorher/Nachher.
-- **Export** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
+- **Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
+- **PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
 - Wenn zwei Personen denselben Block gleichzeitig bearbeiten, warnt der Editor den Zweiten, statt still zu überschreiben.
 
 Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
