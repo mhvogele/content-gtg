@@ -13,6 +13,8 @@ $cfgFile = __DIR__ . '/config.php';
 if (!is_file($cfgFile)) fail(500, 'config.php fehlt – bitte config.sample.php nach config.php kopieren und Passwörter eintragen.');
 $cfg = require $cfgFile;
 $USERS = (array)($cfg['users'] ?? []);
+// Admins sehen den Änderungsverlauf und können die Markierung von Änderungen ausschalten (Standard: vogele)
+$ADMINS = array_map('strtolower', (array)($cfg['admins'] ?? ['vogele']));
 foreach ($USERS as $u => $pw) if (strlen((string)$pw) < 10 || stripos((string)$pw, 'PASSWORT') !== false) fail(500, "In config.php ist für \"$u\" noch kein Passwort (mind. 10 Zeichen) eingetragen.");
 if (!$USERS) fail(500, 'In config.php sind keine Benutzer eingetragen.');
 
@@ -41,13 +43,14 @@ if ($action === 'login') {
     if (!$ok) { sleep(1); fail(401, 'Benutzername oder Passwort falsch.'); }
     session_regenerate_id(true);
     $_SESSION['user'] = $u;
-    out(['ok' => true, 'user' => $u]);
+    out(['ok' => true, 'user' => $u, 'admin' => in_array($u, $ADMINS, true)]);
 }
 if ($action === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => true]); }
 if (empty($_SESSION['user']) || !array_key_exists($_SESSION['user'], array_change_key_case($USERS))) fail(401, 'Bitte anmelden.');
 $USER = (string)$_SESSION['user'];
 session_write_close();
-if ($action === 'me') out(['user' => $USER]);
+$IS_ADMIN = in_array(strtolower($USER), $ADMINS, true);
+if ($action === 'me') out(['user' => $USER, 'admin' => $IS_ADMIN]);
 
 $DATA = __DIR__ . '/data';
 const MAX_UPLOAD = 25 * 1048576;
@@ -56,7 +59,8 @@ const FILE_TYPES = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'ima
 $GUARD = "<?php http_response_code(404); exit; ?>\n";
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    if ($action === 'state') out(['pages' => readGuarded("$DATA/base.php", []), 'edits' => objEdits(readEdits()), 'now' => now()]);
+    if ($action === 'state') out(['pages' => readGuarded("$DATA/base.php", []), 'edits' => objEdits(readEdits()), 'now' => now(), 'user' => $USER, 'admin' => $IS_ADMIN]);
+    if ($action === 'history' && !$IS_ADMIN) fail(403, 'Nur für Admins.');
     if ($action === 'history') out(['entries' => readHistory((int)($_GET['limit'] ?? 300))]);
     if ($action === 'file') {
         $fid = (string)($_GET['id'] ?? '');
