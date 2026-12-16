@@ -1,0 +1,67 @@
+# GTG Website-Texte – Editor zum Selbst-Hosten
+
+Ein kleiner Web-Editor für die Texte der neuen GTG-Website. GTG meldet sich an, korrigiert Texte, ergänzt neue Blöcke und speichert. Alle sehen sofort denselben Stand. Jede Änderung wird mit Name und Zeitpunkt protokolliert und lässt sich zurücknehmen.
+
+Inhalt beim Packen: aktueller Stand des Claude-Editors „GTG Website-Texte“ (Entwurf plus alle gespeicherten Änderungen, 11.12.2026).
+
+## Voraussetzungen
+
+- Webspace mit **PHP 7.4 oder neuer** (z. B. Plesk bei ratiokontakt). Keine Datenbank nötig.
+- HTTPS (Let's Encrypt in Plesk reicht).
+
+## Installation (ca. 5 Minuten)
+
+1. Ordner `content-editor/` per FTP oder Plesk-Dateimanager hochladen, z. B. als `https://ihre-domain.de/gtg-texte/`.
+   Am besten auf einer eigenen (Sub-)Domain oder einem Pfad, der **nicht** Teil der öffentlichen GTG-Website ist.
+2. `config.sample.php` nach `config.php` kopieren und dort die Passwörter für die zwei festen Benutzer eintragen:
+   - `vogele` – für Vogele
+   - `gtg` – für GTG
+3. Dem Ordner `data/` Schreibrechte für PHP geben (in Plesk meist schon so; sonst 775 bzw. 770).
+4. GTG den Link `https://ihre-domain.de/gtg-texte/` plus Benutzername `gtg` und Passwort schicken
+   (Passwort am besten auf einem zweiten Weg, z. B. per Telefon oder SMS).
+
+Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu laden. Der Text muss bleiben.
+
+## Sicherheit
+
+- Ohne Anmeldung liefert die Seite keine Texte aus und nimmt keine Änderungen an. Falsche Passwörter werden verzögert beantwortet.
+- Die Anmeldung gilt bis zum Schließen des Browsers oder bis **Abmelden** (Session-Cookie, nur für diesen Ordner, HttpOnly, SameSite=Strict).
+- Im Änderungsprotokoll steht der Benutzer (`gtg` oder `vogele`) und, falls oben eingetragen, der Name der Person, z. B. „Anna Muster (gtg)“.
+- Gespeicherte Texte werden auf dem Server bereinigt (nur Absätze, Überschriften, Listen, Fett/Kursiv/Unterstrichen). Anhänge sind nur nach Anmeldung abrufbar; erlaubt sind nur Bilder, PDF und Word.
+- Die Daten in `data/` sind als `.php`-Dateien mit Sperrkopf gespeichert und zusätzlich per `.htaccess` gesperrt. Sie sind also auch auf nginx-Servern nicht direkt abrufbar.
+- Seiten sind auf `noindex` gesetzt; `robots.txt` sperrt Suchmaschinen.
+- Zugang entziehen: Passwort in `config.php` ändern. Statt Klartext kann dort auch ein Hash stehen (`php -r 'echo password_hash("geheim", PASSWORD_DEFAULT);'`).
+- Für zusätzlichen Schutz kann man in Plesk für den Ordner einen Passwortschutz („Passwortgeschützte Verzeichnisse“) aktivieren.
+
+## Bedienung
+
+- Links eine Seite wählen, bei einem Block **Bearbeiten**, Text direkt im Editor ändern, **Speichern** (oder Strg/⌘ + Enter).
+- Werkzeugleiste: **Fett**, *Kursiv*, Unterstrichen, Kicker (kleine Zeile über der Headline), Headline, Zwischenüberschrift, Absatz, Aufzählung, Rückgängig. Eingefügter Text aus Word oder E-Mails wird als reiner Text übernommen, damit keine fremden Formate hineinkommen.
+- **+ Datei anhängen** an jedem Block: Bilder (JPG, PNG, GIF, WebP), PDF und Word (DOC, DOCX), bis 25 MB pro Datei. Bilder erscheinen als Vorschau, Dokumente als Download.
+- Oben rechts optional den eigenen Namen eintragen; er wird zusätzlich zum Benutzer gespeichert.
+- **+ Neuen Block hinzufügen** am Seitenende legt einen zusätzlichen Block an.
+- **Block entfernen** blendet einen Block aus; **Wiederherstellen** holt ihn zurück.
+- **Änderungen** zeigt alle Änderungen mit Vorher/Nachher.
+- **Export** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
+- Wenn zwei Personen denselben Block gleichzeitig bearbeiten, warnt der Editor den Zweiten, statt still zu überschreiben.
+
+Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
+
+**Upload-Limit:** Die beiliegende `.user.ini` setzt das PHP-Limit auf 25 MB. Greift sie nicht (manche Server ignorieren sie), in Plesk unter „PHP-Einstellungen“ `upload_max_filesize` = 25M und `post_max_size` = 30M setzen.
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `index.html` | Editor-Oberfläche |
+| `api.php` | Laden und Speichern |
+| `config.sample.php` | Vorlage: nach `config.php` kopieren, Passwörter eintragen (config.php nicht einchecken) |
+| `data/base.php` | Ausgangstexte |
+| `data/edits.php` | Änderungen (entsteht beim ersten Speichern) |
+| `data/history.php` | Protokoll aller Änderungen |
+| `data/sessions/` | Anmelde-Sitzungen (entsteht automatisch) |
+| `data/files/` | Hochgeladene Anhänge (entsteht automatisch) |
+| `.user.ini` | Upload-Limit 25 MB |
+| `figtree-latin.woff2` | Schrift |
+
+**Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup.

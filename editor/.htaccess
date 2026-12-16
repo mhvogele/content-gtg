@@ -1,0 +1,9 @@
+# Verzeichnisliste aus, Konfiguration und Daten nicht direkt abrufbar
+Options -Indexes
+<FilesMatch "^(config\.php|README\.md|\.user\.ini)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Referrer-Policy "no-referrer"
+</IfModule>

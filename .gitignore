@@ -1,0 +1,10 @@
+# Zugangsdaten – nie einchecken
+editor/config.php
+# Laufzeitdaten des gehosteten Editors
+editor/data/edits.php
+editor/data/history.php
+editor/data/sessions/
+editor/data/files/
+*.tmp
+.DS_Store
+__pycache__/

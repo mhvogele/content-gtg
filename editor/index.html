@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>GTG Website-Texte</title>
+<style>
+@font-face{font-family:Figtree;src:url(figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#121212);--panel:light-dark(#fff,#1c1c1c);--ink:light-dark(#151515,#eeeeea);--mut:light-dark(#62625e,#a3a39e);--line:light-dark(#e1e1dc,#2c2c2c);--y:#f0e60b;--dark:#202020;--warn:light-dark(#fff6b8,#3a3612);--ok:light-dark(#e5f4e4,#1d2e1c);--err:light-dark(#fde2e0,#3a1a17)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,16px);background:#000;color:#fff;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.01em}
+.logo b{background:var(--y);color:#000;padding:2px 9px;border-radius:4px}
+.top .sp{flex:1}
+.top input{background:#202020;border:1px solid #3a3a3a;border-radius:8px;padding:9px 12px;min-height:42px;width:min(200px,100%);font-size:16px;color:#fff}
+.top input#who{width:min(150px,100%)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.tree a:focus-visible,.rte:focus-visible,input:focus-visible,.tb button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.top .btn{background:#202020;border-color:#3a3a3a;color:#fff}.top .btn.y{background:var(--y);color:#000;border-color:var(--y)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1440px;margin:0 auto}
+nav.tree{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 66px);overflow:auto;padding:22px 14px 40px max(2vw,14px);border-right:1px solid var(--line)}
+.tree h3{font-size:13px;color:var(--mut);margin:26px 8px 8px;font-weight:600}
+.tree a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin:1px 0;border-radius:7px;color:inherit;text-decoration:none;font-size:15px}
+.tree a:hover{background:var(--panel)}.tree a.on{background:var(--dark);color:#fff}.tree a.on .n{background:var(--y);color:#000}
+.tree a.l0{margin-top:12px;font-weight:600}.tree h3+a.l0{margin-top:0}.tree a.l1{padding-left:24px}.tree a.l2{padding-left:40px}
+.tree .n{font-size:12px;border-radius:20px;padding:1px 8px;background:var(--warn);color:var(--ink);align-self:center}
+main{padding:28px max(3vw,16px) 80px}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:inherit;text-decoration-color:var(--y);text-decoration-thickness:1px;text-underline-offset:4px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:6px 0 8px;font-weight:800;text-wrap:balance}
+.note{background:var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0 0;font-size:15px;max-width:900px}
+.intro{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--y);border-radius:8px;padding:14px 18px;margin:0 0 24px;max-width:900px;font-size:15px}
+.intro p{margin:0 0 6px}.intro p:last-child{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 30px;color:var(--mut);font-size:14px}
+.kids{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.kids a{background:var(--y);color:#000;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:600;font-size:15px}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 26px;max-width:900px}
+.blk>header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:11px 18px;background:var(--dark);color:#fff;border-radius:11px 11px 0 0}
+.blk.edge>header{background:var(--y);color:#000}
+.blk header .lab{font-weight:700;flex:1}
+.blk header .tag{font-size:12px;border-radius:20px;padding:2px 9px;background:#ffffff26}
+.blk.edge header .tag{background:#00000018}
+.blk header button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:7px;padding:5px 12px;min-height:36px;cursor:pointer;font-weight:600;font-size:14px}
+.blk .who{font-size:13px;color:var(--mut);padding:8px 24px 0}
+.body{padding:20px 24px 22px}
+/* Inhalt: gleiche Darstellung in Ansicht und Editor */
+.ct{line-height:1.6;overflow-wrap:anywhere}
+.ct>*:first-child{margin-top:0}.ct>*:last-child{margin-bottom:0}
+.ct p{margin:0 0 12px}
+.ct h6{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin:22px 0 4px;line-height:1.3}
+.ct h6::before{content:"";display:inline-block;width:18px;height:3px;background:var(--y);vertical-align:middle;margin-right:8px}
+.ct h2{font-size:clamp(22px,2.7vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.01em;margin:22px 0 12px;text-wrap:balance}
+.ct h6+h2{margin-top:4px}
+.ct h3{font-size:18px;line-height:1.3;font-weight:700;margin:22px 0 8px}
+.ct ul,.ct ol{margin:6px 0 14px;padding-left:22px}.ct li{margin:0 0 7px}.ct li::marker{color:var(--mut)}
+.ct strong,.ct b{font-weight:700}
+.ct .open{background:var(--warn);border-radius:4px;padding:0 3px}
+/* Editor */
+.tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg);position:sticky;top:66px;z-index:2}
+.tb button{border:1px solid var(--line);background:var(--panel);border-radius:6px;min-width:40px;min-height:40px;padding:4px 10px;cursor:pointer;font-size:15px}
+.tb button:hover{border-color:var(--ink)}.tb button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.tb .s{width:1px;background:var(--line);margin:4px 2px}
+.rte{min-height:180px;border:1px solid var(--line);border-radius:0 0 8px 8px;padding:16px 18px;background:var(--bg);font-size:16px}
+label.l{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.fld{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);font-size:16px;margin-bottom:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.y2{background:var(--y)!important;color:#000!important;border-color:var(--y)!important}
+/* Anhänge */
+.att{border-top:1px solid var(--line);padding:12px 24px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.att .lk{font-size:13px;color:var(--mut);flex-basis:100%}
+.file{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 8px;background:var(--bg);max-width:100%}
+.file img{width:56px;height:56px;object-fit:cover;border-radius:5px;display:block}
+.file .ic{width:44px;height:44px;border-radius:5px;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.file a{color:var(--ink);font-weight:600;font-size:14px;text-decoration-color:var(--y);text-underline-offset:4px;overflow-wrap:anywhere}
+.file small{display:block;color:var(--mut);font-size:12px}
+.file button{border:0;background:transparent;cursor:pointer;color:var(--mut);font-size:20px;min-width:36px;min-height:36px;border-radius:6px;flex:none}.file button:hover{background:var(--err);color:var(--ink)}
+.upl{border:1px dashed var(--mut);background:transparent;border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer;font-weight:600;font-size:14px}
+.upl:hover{border-color:var(--ink)}
+.status{font-size:13px;color:#bdbdb8}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}.toast.on{opacity:1}
+.blk.gone{opacity:.7;border-style:dashed}.blk.gone>header{background:transparent;color:var(--mut)}.blk.gone .lab{text-decoration:line-through}.blk.gone header button{color:var(--ink);border-color:var(--line)}
+.blk.new>header{background:#3a3a3a}
+.addbox{max-width:900px;border:2px dashed var(--line);border-radius:12px;padding:18px 22px}
+.chg{max-width:900px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 14px}
+.chg .h{font-size:14px;color:var(--mut);margin-bottom:8px}.chg .h b{color:var(--ink)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.diff>div{background:var(--bg);border-radius:6px;padding:8px 10px;max-height:260px;overflow:auto}.diff .o{background:var(--err)}.diff .n{background:var(--ok)}
+.diff .ct h2{font-size:18px}.diff .ct h3{font-size:15px}
+.gate{max-width:560px;margin:12vh auto;padding:0 20px}
+select.mob{display:none}
+@media(max-width:860px){.top{position:static}.wrap{grid-template-columns:minmax(0,1fr)}nav.tree{display:none}.tb{top:0}select.mob{display:block;width:100%;margin:0 0 14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);min-height:44px;font-size:16px}.diff{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style></head><body>
+<div class="top"><div class="logo"><b>GTG</b> Website-Texte</div><span class="status" id="st">Lädt …</span><span class="sp"></span>
+<span id="tools" hidden style="display:contents"><input id="who" type="text" placeholder="Ihr Name (optional)" aria-label="Ihr Name (optional, wird bei Änderungen gespeichert)" autocomplete="name">
+<input id="q" type="search" placeholder="Texte durchsuchen" aria-label="Texte durchsuchen">
+<button class="btn" id="chgBtn">Änderungen</button><button class="btn y" id="dl" title="Alle Texte als Datei, lässt sich in Word öffnen">Export</button><button class="btn" id="out">Abmelden</button></span></div>
+<div class="wrap" id="app" hidden><nav class="tree" id="tree" aria-label="Sitemap"></nav>
+<main><select class="mob" id="mob" aria-label="Seite wählen"></select><div id="view"></div></main></div>
+<div class="gate" id="gate" hidden></div>
+<input type="file" id="fileIn" hidden multiple accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx">
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const SYS = ['imprint','data-security','whistleblower','terms'];
+let PAGES = [], byId = {}, edits = {blocks:{}, added:{}, files:{}}, editing = null, adding = null, query = '', uploadFor = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const who = () => ($('#who').value || '').trim();
+$('#who').value = localStorage.getItem('gtg-who') || '';
+$('#who').addEventListener('change', () => localStorage.setItem('gtg-who', who()));
+
+async function api(action, body, form){
+  const opt = {headers:{}, credentials:'same-origin'};
+  if(form){ form.append('by', who()); opt.method='POST'; opt.body=form }
+  else if(body){ opt.method='POST'; opt.headers['Content-Type']='application/json'; opt.body=JSON.stringify({...body, by: who()}) }
+  const r = await fetch('api.php?action='+action, opt);
+  let d = {}; try{ d = await r.json() }catch(e){}
+  if(!r.ok){ const err = new Error(d.error || ('Fehler '+r.status)); err.status = r.status; err.data = d; throw err }
+  return d;
+}
+
+/* ---------- HTML säubern: nur erlaubte Formate ---------- */
+const ALLOWED = {P:'p',H2:'h2',H3:'h3',H6:'h6',STRONG:'strong',B:'strong',EM:'em',I:'em',U:'u',UL:'ul',OL:'ol',LI:'li',BR:'br'};
+function clean(html){
+  const doc = new DOMParser().parseFromString('<div>'+String(html||'')+'</div>', 'text/html');
+  const walk = (node, top) => {
+    let out = '';
+    for(const n of node.childNodes){
+      if(n.nodeType === 3){ out += esc(n.nodeValue); continue }
+      if(n.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT)$/.test(n.tagName)) continue;
+      let t = ALLOWED[n.tagName];
+      if(!t && /^(H1|H4|H5)$/.test(n.tagName)) t = 'h3';
+      if(!t && /^(DIV|SECTION|ARTICLE|BLOCKQUOTE)$/.test(n.tagName)) t = top ? 'p' : '';
+      if(t === 'br'){ out += '<br>'; continue }
+      const inner = walk(n, false);
+      out += t ? `<${t}>${inner}</${t}>` : inner;
+    }
+    return out;
+  };
+  const h = walk(doc.body.firstChild, true).replace(/<(p|h2|h3|h6|li)>(\s|<br>)*<\/\1>/g, '').trim();
+  return textOf(h).trim() ? h : '';
+}
+function textOf(h){ const d = document.createElement('div'); d.innerHTML = String(h||''); d.querySelectorAll('p,h2,h3,h6,li,br').forEach(e=>e.after('\n')); return d.textContent.replace(/\n{2,}/g,'\n').trim() }
+const show = h => clean(h).replace(/\[([^\]<>]+)\]/g, '<span class="open">[$1]</span>');
+
+/* ---------- Daten ---------- */
+const depth = p => p.parent && byId[p.parent] ? 1 + depth(byId[p.parent]) : 0;
+function blocksOf(p){
+  const out = [];
+  for(const b of p.blocks){ const e = edits.blocks[b.id]; out.push({...b, orig: b.text, text: e ? e.text : b.text, ed: e || null, added:false}) }
+  const extra = Object.entries(edits.added).filter(([,a])=>a.page===p.id).sort((x,y)=>x[1].created-y[1].created)
+    .map(([id,a]) => ({id, label:a.label, text:a.text, ed:a, added:true}));
+  const fi = out.length && /^Footer$/.test(out[out.length-1].label) ? out.length-1 : out.length;
+  out.splice(fi, 0, ...extra);
+  return out.map(b => ({...b, files: (edits.files||{})[b.id] || []}));
+}
+const allBlocks = () => PAGES.flatMap(p => blocksOf(p).map(b => ({...b, page:p})));
+const findBlock = id => allBlocks().find(b => b.id === id);
+const isOpen = h => /\[[^\]]+\]/.test(textOf(h));
+
+/* ---------- UI ---------- */
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),2800) };
+const status = m => $('#st').textContent = m;
+const when = ms => ms ? new Date(ms).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+const kb = n => n > 1048576 ? (n/1048576).toFixed(1).replace('.',',')+' MB' : Math.max(1,Math.round(n/1024))+' KB';
+const openCount = p => blocksOf(p).filter(b=>b.text && isOpen(b.text)).length;
+const current = () => { const h = decodeURIComponent(location.hash.slice(1)); return h==='changes' ? 'changes' : (byId[h] ? h : 'home') };
+const edgeLab = l => /^(Header|Footer|Ansprechpartner)$/.test(l);
+const fileUrl = (f, dl) => 'api.php?action=file&id='+encodeURIComponent(f.id)+(dl?'&download=1':'');
+const isImg = n => /\.(jpe?g|png|gif|webp)$/i.test(n);
+
+function tree(){
+  const cur = current();
+  const item = p => `<a href="#${p.id}" class="l${Math.min(depth(p),2)}${p.id===cur?' on':''}"><span>${esc(p.title)}</span>${openCount(p)?`<span class="n" title="Blöcke mit offenen Punkten">${openCount(p)}</span>`:''}</a>`;
+  $('#tree').innerHTML = '<h3>Sitemap</h3>' + PAGES.filter(p=>!SYS.includes(p.id)).map(item).join('') + '<h3>Footer-Seiten</h3>' + PAGES.filter(p=>SYS.includes(p.id)).map(item).join('')
+    + `<h3>Verlauf</h3><a href="#changes"${cur==='changes'?' class="on"':''}><span>Alle Änderungen</span></a>`;
+  $('#mob').innerHTML = PAGES.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${'  '.repeat(depth(p))}${esc(p.title)}</option>`).join('') + `<option value="changes"${cur==='changes'?' selected':''}>Alle Änderungen</option>`;
+}
+
+const TOOLS = `<div class="tb" role="toolbar" aria-label="Formatierung">
+  <button type="button" data-cmd="bold" title="Fett (Strg+B)" aria-label="Fett"><b>B</b></button>
+  <button type="button" data-cmd="italic" title="Kursiv (Strg+I)" aria-label="Kursiv"><i>I</i></button>
+  <button type="button" data-cmd="underline" title="Unterstrichen (Strg+U)" aria-label="Unterstrichen"><u>U</u></button>
+  <span class="s"></span>
+  <button type="button" data-blk="h6" title="Kicker – kleine Zeile über der Headline">Kicker</button>
+  <button type="button" data-blk="h2" title="Headline">Headline</button>
+  <button type="button" data-blk="h3" title="Zwischenüberschrift">Zwischenüberschrift</button>
+  <button type="button" data-blk="p" title="Normaler Absatz">Absatz</button>
+  <button type="button" data-cmd="insertUnorderedList" title="Aufzählung">• Liste</button>
+  <span class="s"></span>
+  <button type="button" data-cmd="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button>
+</div>`;
+
+function filesHTML(b){
+  const list = b.files.map(f => `<div class="file">${isImg(f.name)?`<a href="${fileUrl(f)}" target="_blank" rel="noopener"><img src="${fileUrl(f)}" alt="" loading="lazy"></a>`:`<span class="ic">${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</span>`}
+    <span><a href="${fileUrl(f, !isImg(f.name))}"${isImg(f.name)?' target="_blank" rel="noopener"':''}>${esc(f.name)}</a><small>${kb(f.size)} · ${esc(f.by||'')} · ${when(f.at)}</small></span>
+    <button data-unattach="${esc(b.id)}" data-file="${esc(f.id)}" title="Anhang entfernen" aria-label="Anhang ${esc(f.name)} entfernen">×</button></div>`).join('');
+  return `<div class="att">${b.files.length?`<span class="lk">Anhänge (${b.files.length})</span>`:''}${list}<button class="upl" data-upload="${esc(b.id)}">+ Datei anhängen</button></div>`;
+}
+
+function blockHTML(b, withPage){
+  const gone = !b.text && !b.added && editing!==b.id;
+  const tags = (b.text && isOpen(b.text)?'<span class="tag">offen</span>':'') + (b.added?'<span class="tag">neu</span>':(b.ed?(gone?'<span class="tag">entfernt</span>':'<span class="tag">geändert</span>'):''));
+  const btn = editing===b.id ? '' : (gone ? `<button data-reset="${b.id}">Wiederherstellen</button>` : `<button data-edit="${b.id}">Bearbeiten</button>`);
+  const head = `<header><span class="lab">${withPage?esc(b.page.title)+' · ':''}${esc(b.label)}</span>${tags}${btn}</header>`;
+  const by = b.ed ? `<div class="who">${b.added?'Hinzugefügt':(gone?'Entfernt':'Geändert')} von ${esc(b.ed.by||'unbekannt')} am ${when(b.ed.at)}</div>` : '';
+  let body;
+  if(editing===b.id){
+    body = `<div class="body">${b.added?`<label class="l" for="lab">Überschrift des Blocks</label><input class="fld" id="lab" value="${esc(b.label)}">`:''}
+      ${TOOLS}<div class="rte ct" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text für ${esc(b.label)}">${clean(b.text)}</div>
+      <div class="acts"><button class="btn y2" data-save="${b.id}">Speichern</button><button class="btn" data-cancel>Abbrechen</button>
+      ${b.added?`<button class="btn" data-del="${b.id}">Block löschen</button>`:`${b.ed?`<button class="btn" data-reset="${b.id}">Originaltext wiederherstellen</button>`:''}<button class="btn" data-remove="${b.id}">Block entfernen</button>`}</div></div>`;
+  } else body = gone ? '' : `<div class="body ct">${show(b.text)}</div>`;
+  return `<section class="blk${edgeLab(b.label)?' edge':''}${gone?' gone':''}${b.added?' new':''}" id="b-${b.id}">${head}${by}${body}${gone?'':filesHTML(b)}</section>`;
+}
+
+function addHTML(p){
+  if(adding!==p.id) return `<p><button class="btn" data-add="${p.id}">+ Neuen Block hinzufügen</button></p>`;
+  return `<div class="addbox"><label class="l" for="nlab">Überschrift des neuen Blocks</label><input class="fld" id="nlab" placeholder="z. B. Team-Foto, Zitat, Kennzahlen">
+    <label class="l">Text</label>${TOOLS}<div class="rte ct" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text des neuen Blocks"></div>
+    <div class="acts"><button class="btn y2" data-addsave="${p.id}">Block anlegen</button><button class="btn" data-cancel>Abbrechen</button><span class="status" style="color:var(--mut)">Dateien können nach dem Anlegen angehängt werden.</span></div></div>`;
+}
+
+function view(){
+  tree();
+  if(query.trim()){
+    const q = query.trim().toLowerCase();
+    const hits = allBlocks().filter(b => (textOf(b.text)+' '+b.label+' '+b.page.title+' '+b.files.map(f=>f.name).join(' ')).toLowerCase().includes(q));
+    $('#view').innerHTML = `<div class="crumb">Suche</div><h1>${hits.length} Treffer für „${esc(query)}“</h1>${hits.map(b=>blockHTML(b,true)).join('')}`;
+    return;
+  }
+  if(current()==='changes') return changesView();
+  const p = byId[current()];
+  const chain = []; let c = p; while(c.parent && byId[c.parent]){ c = byId[c.parent]; chain.unshift(c) }
+  const kids = PAGES.filter(x=>x.parent===p.id), bl = blocksOf(p), n = openCount(p);
+  const intro = p.id==='home' ? `<div class="intro"><p><b>So funktioniert's:</b> Links eine Seite wählen, bei einem Block auf <b>Bearbeiten</b> klicken, Text direkt ändern und <b>Speichern</b>. Über die Leiste lassen sich Fett, Kursiv, Unterstrichen, Kicker, Headline und Absatz setzen.</p><p>Bilder, PDFs und Word-Dateien hängen Sie mit <b>+ Datei anhängen</b> direkt an den passenden Block. Gelb markierte Stellen in [eckigen Klammern] sind offene Punkte.</p><p>Jede Änderung wird protokolliert und lässt sich wiederherstellen.</p></div>` : '';
+  $('#view').innerHTML = `<div class="crumb">${chain.map(x=>`<a href="#${x.id}">${esc(x.title)}</a> › `).join('')}${esc(p.title)}</div>
+   <h1>${esc(p.title)}</h1>${p.note?`<div class="note">${esc(p.note)}</div>`:''}
+   <div class="meta"><span>${bl.length} Blöcke</span><span>·</span><span>${n?n+' mit offenen Punkten':'keine offenen Punkte'}</span></div>
+   ${intro}${kids.length?`<div class="kids">${kids.map(k=>`<a href="#${k.id}">${esc(k.title)} →</a>`).join('')}</div>`:''}
+   ${bl.map(b=>blockHTML({...b,page:p},false)).join('')}${addHTML(p)}`;
+  if(editing || adding) setupEditor();
+}
+
+const ACT = {save:'geändert', reset:'Original wiederhergestellt', add:'Block hinzugefügt', delete:'Block gelöscht', remove:'Block entfernt', attach:'Datei angehängt', unattach:'Anhang entfernt'};
+const diffSide = (e, side) => /attach/.test(e.action) ? esc(e[side]||'–') : (e[side] ? `<div class="ct">${/[<>]/.test(e[side]) ? show(e[side]) : esc(e[side]).replace(/\n/g,'<br>')}</div>` : '–');
+async function changesView(){
+  $('#view').innerHTML = `<div class="crumb">Verlauf</div><h1>Alle Änderungen</h1><div class="meta">Lädt …</div>`;
+  try{
+    const d = await api('history');
+    if(current()!=='changes') return;
+    const list = d.entries.map(e => `<div class="chg"><div class="h"><b>${esc((byId[e.page]||{}).title||e.page)} · ${esc(e.label)}</b> – ${ACT[e.action]||esc(e.action)} von ${esc(e.by||'unbekannt')} am ${when(e.at)} · <a href="#${esc(e.page)}">zur Seite</a></div>
+      <div class="diff"><div class="o" aria-label="vorher">${diffSide(e,'old')}</div><div class="n" aria-label="nachher">${diffSide(e,'new')}</div></div></div>`).join('');
+    $('#view').innerHTML = `<div class="crumb">Verlauf</div><h1>Alle Änderungen</h1><div class="meta">${d.entries.length} Einträge, neueste zuerst · links vorher, rechts nachher</div>${list||'<p>Noch keine Änderungen.</p>'}`;
+  }catch(e){ $('#view').innerHTML = `<h1>Alle Änderungen</h1><p>${esc(e.message)}</p>` }
+}
+
+/* ---------- Editor ---------- */
+function setupEditor(){
+  const ed = $('#ed'); if(!ed) return;
+  try{ document.execCommand('defaultParagraphSeparator', false, 'p') }catch(e){}
+  if(!ed.innerHTML.trim()) ed.innerHTML = '<p><br></p>';
+  ed.addEventListener('paste', e => { e.preventDefault(); const t = (e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t) });
+  ed.addEventListener('drop', e => e.preventDefault());
+  const sync = () => {
+    for(const b of document.querySelectorAll('.tb [data-cmd]')){ let on = false; try{ on = b.dataset.cmd !== 'undo' && document.queryCommandState(b.dataset.cmd) }catch(e){} b.classList.toggle('on', on) }
+    let v = ''; try{ v = String(document.queryCommandValue('formatBlock')||'').toLowerCase().replace(/[<>]/g,'') }catch(e){}
+    for(const b of document.querySelectorAll('.tb [data-blk]')) b.classList.toggle('on', b.dataset.blk === (v || 'p'));
+  };
+  ed.addEventListener('keyup', sync); ed.addEventListener('mouseup', sync); ed.addEventListener('focus', sync);
+  ed.focus();
+  const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.addEventListener('mousedown', e => { if(e.target.closest('.tb button')) e.preventDefault() });
+function toolbar(btn){
+  const ed = $('#ed'); if(!ed) return; ed.focus();
+  if(btn.dataset.cmd) document.execCommand(btn.dataset.cmd, false, null);
+  else if(btn.dataset.blk) document.execCommand('formatBlock', false, '<'+btn.dataset.blk+'>');
+  ed.dispatchEvent(new Event('keyup'));
+}
+
+/* ---------- Aktionen ---------- */
+async function run(action, body, okMsg){
+  status('Speichert …');
+  try{ const d = await api(action, body); edits = d.edits; editing = null; adding = null; status('Gespeichert · '+when(d.now)); toast(okMsg); view(); return true }
+  catch(e){
+    if(e.status===409){
+      const cur = e.data.current || {};
+      toast('Jemand anderes hat diesen Block inzwischen geändert'+(cur.by?' ('+cur.by+')':'')+'. Ihr Text bleibt im Feld – bitte prüfen und erneut speichern.');
+      const typed = $('#ed') ? $('#ed').innerHTML : null;
+      await refresh(true); if(typed!==null && $('#ed')) $('#ed').innerHTML = typed; return false;
+    }
+    if(e.status===401){ const ed=$('#ed'); if(ed){ try{ await navigator.clipboard.writeText(ed.innerText) }catch(x){} }
+      toast('Sitzung abgelaufen – bitte neu anmelden. Ihr Text wurde in die Zwischenablage kopiert.'); showLogin('Sitzung abgelaufen'); return false }
+    status('Nicht gespeichert'); toast('Speichern fehlgeschlagen: '+e.message); return false;
+  }
+}
+async function save(id){
+  const b = findBlock(id), text = clean($('#ed').innerHTML);
+  const body = {id, text, baseAt: b.ed ? b.ed.at : 0};
+  if(b.added) body.label = ($('#lab').value||'').trim();
+  if(text === clean(b.text) && (!b.added || body.label === b.label)){ editing = null; view(); toast('Keine Änderungen'); return }
+  if(!b.added && b.ed && text === clean(b.orig)) return run('reset', {id}, 'Originaltext wiederhergestellt');
+  if(!b.added && !text && !confirm('Der Text ist leer. Block entfernen?')) return;
+  await run('save', body, 'Gespeichert');
+}
+function refreshFiles(id){
+  if(!editing && !adding) return view();
+  const sec = document.querySelector('#b-'+CSS.escape(id)+' .att'), b = findBlock(id);
+  if(sec && b) sec.outerHTML = filesHTML(b);
+}
+async function upload(id, files){
+  for(const f of files){
+    if(f.size > 25*1048576){ toast(f.name+': größer als 25 MB'); continue }
+    status('Lädt „'+f.name+'“ hoch …');
+    const fd = new FormData(); fd.append('id', id); fd.append('file', f);
+    try{ const d = await api('upload', null, fd); edits = d.edits; toast('„'+f.name+'“ angehängt'); status('Gespeichert · '+when(d.now)) }
+    catch(e){ toast(f.name+': '+e.message); status('Upload fehlgeschlagen'); if(e.status===401) return showLogin('Sitzung abgelaufen') }
+  }
+  refreshFiles(id);
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if(!t) return;
+  const d = t.dataset;
+  if(t.closest('.tb')) return toolbar(t);
+  if(d.edit){ editing = d.edit; adding = null; view() }
+  else if(d.save) save(d.save);
+  else if('cancel' in d){ editing = null; adding = null; view() }
+  else if(d.reset){ if(confirm('Originaltext dieses Blocks wiederherstellen?')) run('reset', {id:d.reset}, 'Originaltext wiederhergestellt') }
+  else if(d.remove){ const b = findBlock(d.remove); if(confirm('Block „'+b.label+'“ entfernen? Er lässt sich später wiederherstellen.')) run('save', {id:d.remove, text:'', baseAt: b.ed ? b.ed.at : 0}, 'Block entfernt') }
+  else if(d.del){ if(confirm('Diesen neuen Block löschen?')) run('delete', {id:d.del}, 'Block gelöscht') }
+  else if(d.add){ adding = d.add; editing = null; view(); $('#nlab').focus() }
+  else if(d.addsave){ const text = clean($('#ed').innerHTML), label = $('#nlab').value.trim();
+    if(!label && !text){ toast('Bitte Überschrift oder Text eingeben'); return }
+    run('add', {page:d.addsave, label, text}, 'Block angelegt') }
+  else if(d.upload){ uploadFor = d.upload; $('#fileIn').value = ''; $('#fileIn').click() }
+  else if(d.unattach){
+    const f = ((edits.files||{})[d.unattach]||[]).find(x=>x.id===d.file);
+    if(f && confirm('Anhang „'+f.name+'“ entfernen?')){
+      try{ const r = await api('unattach', {id:d.unattach, file:d.file}); edits = r.edits; toast('Anhang entfernt'); refreshFiles(d.unattach) }
+      catch(err){ toast('Entfernen fehlgeschlagen: '+err.message) }
+    }
+  }
+});
+$('#fileIn').addEventListener('change', e => { if(uploadFor && e.target.files.length) upload(uploadFor, [...e.target.files]) });
+document.addEventListener('keydown', e => {
+  if((editing||adding) && e.key==='Escape'){ editing=null; adding=null; view() }
+  if(editing && (e.metaKey||e.ctrlKey) && e.key==='Enter'){ e.preventDefault(); save(editing) }
+});
+window.addEventListener('beforeunload', e => { if(editing||adding){ e.preventDefault(); e.returnValue='' } });
+$('#q').addEventListener('input', e => { query = e.target.value; editing = null; adding = null; view() });
+$('#mob').addEventListener('change', e => { location.hash = e.target.value });
+$('#chgBtn').addEventListener('click', () => { location.hash = 'changes' });
+window.addEventListener('hashchange', () => { editing = null; adding = null; query=''; $('#q').value=''; view(); window.scrollTo(0,0) });
+$('#dl').addEventListener('click', () => {
+  const day = new Date().toLocaleDateString('de-DE');
+  const body = PAGES.map(p => `<h1>${esc(p.title)}</h1>` + blocksOf(p).filter(b=>b.text).map(b => `<p style="color:#888;font-size:10pt;margin:18pt 0 4pt">${esc(b.label)}</p>${clean(b.text).replace(/<h6>/g,'<p style="color:#888;font-size:10pt"><b>').replace(/<\/h6>/g,'</b></p>')}${b.files.length?`<p style="color:#888;font-size:10pt">Anhänge: ${b.files.map(f=>esc(f.name)).join(', ')}</p>`:''}`).join('')).join('');
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>GTG Website-Texte ${day}</title><style>body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.45;max-width:800px;margin:2em auto}h1{page-break-before:always;font-size:20pt}h1:first-child{page-break-before:auto}</style></head><body>${body}</body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download = 'gtg-website-texte-'+new Date().toLocaleDateString('sv')+'.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+});
+
+async function refresh(force){
+  if(!force && (editing || adding)){ api('me').catch(()=>{}); return }
+  try{
+    const d = await api('state');
+    PAGES = d.pages; byId = Object.fromEntries(PAGES.map(p=>[p.id,p])); edits = d.edits;
+    $('#app').hidden = false; $('#gate').hidden = true; $('#tools').hidden = false;
+    status('Aktuell · '+when(d.now));
+    if(current()!=='changes' || force) view();
+  }catch(e){
+    if(e.status===401) showLogin();
+    else if(!PAGES.length){ $('#app').hidden = true; $('#gate').hidden = false; $('#gate').innerHTML = `<h1>Fehler</h1><p>${esc(e.message)}</p>`; status('') }
+    else status('Offline – Änderungen anderer werden nicht geladen');
+  }
+}
+function showLogin(msg){
+  PAGES = []; editing = null; adding = null;
+  $('#app').hidden = true; $('#tools').hidden = true; $('#gate').hidden = false; status('');
+  $('#gate').innerHTML = `<h1>Anmelden</h1><p>GTG Website-Texte – bitte mit Benutzername und Passwort anmelden.</p>
+    <form id="login" class="addbox"><label class="l" for="lu">Benutzername</label><input class="fld" id="lu" autocomplete="username" required>
+    <label class="l" for="lp">Passwort</label><input class="fld" id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn y2" type="submit">Anmelden</button> <span id="lerr" role="alert" style="color:#c0392b;margin-left:8px">${msg?esc(msg):''}</span></form>`;
+  $('#lu').focus();
+  $('#login').addEventListener('submit', async ev => {
+    ev.preventDefault(); $('#lerr').textContent = '';
+    try{ await api('login', {user: $('#lu').value, pass: $('#lp').value}); await refresh(true) }
+    catch(err){ $('#lerr').textContent = err.message; $('#lp').select() }
+  });
+}
+$('#out').addEventListener('click', async () => { try{ await api('logout', {}) }catch(e){} showLogin('') });
+refresh(true);
+setInterval(() => { if(!document.hidden && PAGES.length) refresh(false) }, 30000);
+}
+</script>
+</body></html>
