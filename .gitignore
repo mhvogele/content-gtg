@@ -13,3 +13,4 @@ editor/data/presence.php
 editor/data/sitemap.php
 editor/data/.presence.lock
 editor/data/.lock
+tools/preview/out/
