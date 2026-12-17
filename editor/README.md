@@ -26,7 +26,9 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 
 - Ohne Anmeldung liefert die Seite keine Texte aus und nimmt keine Änderungen an. Falsche Passwörter werden verzögert beantwortet.
 - Die Anmeldung gilt bis zum Schließen des Browsers oder bis **Abmelden** (Session-Cookie, nur für diesen Ordner, HttpOnly, SameSite=Strict).
+- Beim ersten Anmelden erscheint eine kurze Anleitung; über **?** in der Kopfzeile lässt sie sich jederzeit wieder öffnen.
 - Im Änderungsprotokoll steht der angemeldete Benutzer (`gtg` oder `vogele`).
+- `vogele` ist Admin (in `config.php` über `admins` änderbar): Nur Admins sehen den kompletten Änderungsverlauf und können „Änderungen markieren“ ausschalten. Für alle anderen sind Änderungen immer markiert.
 - Gespeicherte Texte werden auf dem Server bereinigt (nur Absätze, Überschriften, Listen, Fett/Kursiv/Unterstrichen). Anhänge sind nur nach Anmeldung abrufbar; erlaubt sind nur Bilder, PDF und Word.
 - Die Daten in `data/` sind als `.php`-Dateien mit Sperrkopf gespeichert und zusätzlich per `.htaccess` gesperrt. Sie sind also auch auf nginx-Servern nicht direkt abrufbar.
 - Seiten sind auf `noindex` gesetzt; `robots.txt` sperrt Suchmaschinen.
@@ -42,8 +44,10 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 - **+ Neuen Block hinzufügen** am Seitenende legt einen zusätzlichen Block an.
 - **Block entfernen** blendet einen Block aus; **Wiederherstellen** holt ihn zurück.
 - **Änderungen** zeigt alle Änderungen mit Vorher/Nachher.
-- **Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
-- **PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
+- Text, der vom Originaltext abweicht, ist gelb unterlegt, neue Blöcke haben links einen gelben Strich. Admins können das über „Änderungen markieren“ unter dem Seitentitel abschalten.
+- Links in der Navigation führt „Sitemap ↗“ zur Sitemap in Octopus.
+- **Export ▾ → Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
+- **Export ▾ → PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
 - Wenn zwei Personen denselben Block gleichzeitig bearbeiten, warnt der Editor den Zweiten, statt still zu überschreiben.
 
 Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.

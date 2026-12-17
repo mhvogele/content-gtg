@@ -8,4 +8,6 @@ return [
         'vogele' => 'PASSWORT-HIER-EINTRAGEN',
         'gtg'    => 'PASSWORT-HIER-EINTRAGEN',
     ],
+    // Admins sehen den kompletten Änderungsverlauf und können die Markierung von Änderungen ausschalten.
+    'admins' => ['vogele'],
 ];
