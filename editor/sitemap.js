@@ -8,10 +8,10 @@ window.Sitemap = (() => {
   const G = () => window.GTG;
   const $ = s => document.querySelector(s);
   const W = 264, GX = 44, GY = 84;
-  // Sechs kräftige Farben für Seiten und Blöcke, dazu „Standard“ (Graphit)
-  const PAL = [['Blau','#2563eb'],['Grün','#16a34a'],['Gelb','#eab308'],['Orange','#ea580c'],['Rot','#dc2626'],['Violett','#7c3aed']];
+  // Palette „SB 2026“ (Adobe Color), 6 von 10 Tönen, dazu „Standard“ (Graphit)
+  const PAL = [['Nachtblau','#2d3f54'],['Dunkelblau','#004c94'],['Hellblau','#3c93fa'],['Petrol','#028183'],['Smaragd','#1dbd8e'],['Hellgrün','#73cc80']];
   // Hintergrund: sechs Töne von dunkel bis hell
-  const BGPAL = [['Anthrazit','#232526'],['Nachtblau','#1e2a3a'],['Graphit','#3d4043'],['Taubenblau','#8496a6'],['Papier','#f1efe9'],['Weiß','#ffffff']];
+  const BGPAL = [['Anthrazit','#232526'],['Nachtblau','#2d3f54'],['Schiefer','#52647a'],['Dunkelblau','#004c94'],['Papier','#f1efe9'],['Weiß','#ffffff']];
   const TFKEY = 'gtg-sm-view', CMPKEY = 'gtg-sm-compact';
   let tf = null, sel = {page:null, block:null}, lastRoute = null, pendingCenter = null;
   let drag = null, pan = null, popOpen = false, bounds = {w:0, h:0}, pos = {}, suppressClick = 0, built = false;
