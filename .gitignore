@@ -9,3 +9,7 @@ editor/data/backups/
 *.tmp
 .DS_Store
 __pycache__/
+editor/data/presence.php
+editor/data/sitemap.php
+editor/data/.presence.lock
+editor/data/.lock
