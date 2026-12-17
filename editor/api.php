@@ -318,6 +318,8 @@ function loadMap(array $base, array $edits): array {
         $m = ['v' => 0, 'at' => 0, 'by' => '', 'pages' => []];
         foreach ($base as $p) $m['pages'][] = ['id' => $p['id'], 'title' => $p['title'], 'parent' => $p['parent'] ?? null,
             'section' => in_array($p['id'], MAP_SYS, true) ? 'footer' : 'main', 'blocks' => array_map(fn($b) => ['id' => $b['id']], $p['blocks'])];
+        // Blaupause ohne Startinhalte: mit einer leeren Startseite beginnen
+        if (!$m['pages']) $m['pages'][] = ['id' => 'home', 'title' => 'Startseite', 'parent' => null, 'section' => 'main', 'blocks' => [], 'created' => true];
     }
     $m += ['bg' => [], 'assets' => []];
     $m['bg'] += ['type' => 'room', 'color' => '#3a3d40', 'image' => '', 'dim' => 0.35, 'cards' => 'light'];
