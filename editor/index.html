@@ -121,6 +121,9 @@ body:not(.admin) .adm{display:none!important}
 .modal li::before{content:counter(s);width:26px;height:26px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;grid-row:span 2}
 .modal li b{font-weight:800}.modal li span{font-size:15px;color:#4a4b4b}
 .modal .hl{background:linear-gradient(transparent 62%,#f0e60b8c 62%)}.modal .q{background:#fbf59c;padding:0 3px}.modal .ex{background:var(--y);color:#000;font-weight:800;font-size:12px;padding:0 6px}
+.modal .lead a{color:inherit;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:4px}
+.modal .alt{margin:0 0 10px;font-size:15px}.modal .ask{margin:0 0 20px;font-size:15px;color:#4a4b4b}
+.modal ol{margin-bottom:18px}
 .modal .x{position:absolute;top:10px;right:10px;border:0;background:transparent;font-size:28px;line-height:1;width:44px;height:44px;cursor:pointer;color:var(--ink)}
 .modal .x:hover{background:var(--soft)}
 #helpBtn{font-weight:800;min-width:46px}
@@ -145,7 +148,7 @@ select.mob{display:none}
 <div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="card">
 <button class="x" id="helpX" aria-label="Anleitung schließen">×</button>
 <h2 id="helpT">So funktioniert der Texteditor</h2>
-<p class="lead">Hier liegen alle Texte für die neue Website der GTG Group, Seite für Seite. Sie lesen, korrigieren und ergänzen sie direkt im Browser. Jede gespeicherte Änderung sehen alle Beteiligten sofort.</p>
+<p class="lead">Hier liegen alle von uns vorbereiteten Texte für die neue Website der GTG Group, Seite für Seite analog zur vorgestellten <a href="https://octopus.do/a6qj1gzps1t" target="_blank" rel="noopener">Sitemap</a>, die Sie bereits kennen. Hier können Sie lesen, korrigieren und ergänzen, unkompliziert direkt im Browser. So arbeiten wir alle konsistent an einem Dokument und sparen uns das Senden unzähliger Dateien und Mails.</p>
 <ol>
 <li><b>Seite wählen</b><span>Links in der Sitemap eine Seite anklicken. Ein <span class="ex">!</span> zeigt, dass dort noch Fragen offen sind.</span></li>
 <li><b>Text bearbeiten</b><span>Beim gewünschten Block auf „Bearbeiten“ klicken, den Text direkt ändern und „Speichern“. Über die Leiste setzen Sie Fett, Kursiv, Kicker, Headline, Absatz oder Liste.</span></li>
@@ -154,6 +157,8 @@ select.mob{display:none}
 <li><b>Nichts geht verloren</b><span>Geänderter Text wird <span class="hl">so markiert</span>. Mit ↶ oder Strg+Z nehmen Sie Ihre letzten Schritte zurück, jede Änderung wird protokolliert.</span></li>
 <li><b>Exportieren</b><span>Über „Export“ können Sie alle Texte als Word- oder PDF-Datei exportieren.</span></li>
 </ol>
+<p class="alt"><b>Alternativ können Sie, wie in Punkt 6 beschrieben, die Inhalte als Word- oder PDF-Datei exportieren und uns Ihre Korrekturen auf dem klassischen Weg zukommen lassen.</b></p>
+<p class="ask">Bei Fragen melden Sie sich gerne jederzeit bei uns.</p>
 <button class="btn y2" id="helpOk">Verstanden, los geht's</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
