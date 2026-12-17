@@ -7,13 +7,11 @@
 window.Sitemap = (() => {
   const G = () => window.GTG;
   const $ = s => document.querySelector(s);
-  const W = 216, GX = 34, GY = 64;
-  // Entsättigte Palette für Seiten und Blöcke
-  const PAL = [['Graphit','#3d4043'],['Schiefer','#5e6a73'],['Taubenblau','#8496a6'],['Nebel','#b7c0c7'],['Salbei','#93a08c'],['Moos','#6e7860'],
-    ['Sand','#cdbfa3'],['Ocker','#b49b66'],['Ton','#b0806c'],['Altrosa','#bfa0a3'],['Flieder','#9d95ab'],['Gelb gedämpft','#d8d184']];
-  // Hintergrundfarben: dieselbe Palette, dazu dunkle und helle Töne
-  const BGPAL = [['Anthrazit','#232526'],['Nachtblau','#2a3138'],['Waldgrün','#2f3a33'],['Graphit','#3d4043'],['Schiefer','#5e6a73'],['Taubenblau','#8496a6'],
-    ['Salbei','#93a08c'],['Sand','#cdbfa3'],['Altrosa','#bfa0a3'],['Nebel','#d5dade'],['Papier','#f1efe9'],['Weiß','#ffffff']];
+  const W = 264, GX = 44, GY = 84;
+  // Sechs kräftige Farben für Seiten und Blöcke, dazu „Standard“ (Graphit)
+  const PAL = [['Blau','#2563eb'],['Grün','#16a34a'],['Gelb','#eab308'],['Orange','#ea580c'],['Rot','#dc2626'],['Violett','#7c3aed']];
+  // Hintergrund: sechs Töne von dunkel bis hell
+  const BGPAL = [['Anthrazit','#232526'],['Nachtblau','#1e2a3a'],['Graphit','#3d4043'],['Taubenblau','#8496a6'],['Papier','#f1efe9'],['Weiß','#ffffff']];
   const TFKEY = 'gtg-sm-view', CMPKEY = 'gtg-sm-compact';
   let tf = null, sel = {page:null, block:null}, lastRoute = null, pendingCenter = null;
   let drag = null, pan = null, popOpen = false, bounds = {w:0, h:0}, pos = {}, suppressClick = 0, built = false;
@@ -23,7 +21,7 @@ window.Sitemap = (() => {
   const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
   const lum = h => { const [r,g,b] = hex2rgb(h).map(c => c <= .03928 ? c/12.92 : ((c+.055)/1.055) ** 2.4); return .2126*r + .7152*g + .0722*b };
   const inkOn = h => lum(h) > .32 ? '#1d1e1e' : '#ffffff';
-  const defColor = b => /^(Header|Footer)$/i.test(b.label) ? '#b49b66' : /^Ansprechpartner/i.test(b.label) ? '#b0806c' : /(form|fragebogen)/i.test(b.label) ? '#8496a6' : '#3d4043';
+  const defColor = () => '#3d4043';
   const esc = s => G().esc(s);
   const isAdmin = () => G().admin;
 
@@ -133,7 +131,9 @@ window.Sitemap = (() => {
     return `<div class="pc${p.color ? ' tinted' : ''}${sel.page === p.id && !sel.block ? ' sel' : ''}${hits && hits.has(p.id) ? ' hit' : ''}" data-page="${esc(p.id)}" style="${style}">
       <div class="pch" title="${isAdmin() ? 'Ziehen zum Verschieben · ' : ''}Doppelklick öffnet die Texte"><span class="pdots">•••</span><span class="pt">${esc(p.title)}</span>${n ? '<span class="n" title="Offene Fragen">!</span>' : ''}${chips(here)}</div>
       <div class="pcb">${bl.map(b => blockChip(b, p, hits)).join('') || '<div class="empty">Noch keine Blöcke</div>'}</div>
-      ${isAdmin() ? `<button class="addb" data-smaddblock="${esc(p.id)}" title="Block auf dieser Seite anlegen">+ Block</button>` : ''}</div>`;
+      ${isAdmin() ? `<button class="addb" data-smaddblock="${esc(p.id)}" title="Block auf dieser Seite anlegen">+ Block</button>
+      <button class="smh smh-b" data-smaddchild="${esc(p.id)}" title="Unterseite anlegen" aria-label="Unterseite anlegen">+</button>
+      ${p === visualRoot(G().PAGES) ? '' : `<button class="smh smh-r" data-smaddsib="${esc(p.id)}" title="Seite daneben anlegen" aria-label="Seite daneben anlegen">+</button>`}` : ''}</div>`;
   }
 
   function drawWorld(){
@@ -191,7 +191,7 @@ window.Sitemap = (() => {
   /* ---------- Zoom & Verschieben ---------- */
   const vpSize = () => { const r = $('#smvp').getBoundingClientRect(); return {w: r.width - ($('#smside').hidden ? 0 : $('#smside').offsetWidth), h: r.height} };
   function applyTf(){
-    $('#smworld').style.transform = `translate(${tf.x}px,${tf.y}px) scale(${tf.k})`;
+    $('#smworld').style.transform = `translate(${Math.round(tf.x)}px,${Math.round(tf.y)}px) scale(${tf.k})`;
     const z = $('#smZoom'); if(z) z.textContent = Math.round(tf.k * 100) + ' %';
     clearTimeout(applyTf.t); applyTf.t = setTimeout(() => { try{ sessionStorage.setItem(TFKEY, JSON.stringify(tf)) }catch(e){} }, 300);
   }
@@ -411,8 +411,10 @@ window.Sitemap = (() => {
       <b>Karten</b><div class="seg2">${[['light','Hell'],['dark','Dunkel']].map(([k, n]) => `<button data-smcards="${k}" class="${(bg.cards || 'light') === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
   }
 
-  async function addPage(parent, section){
-    const d = await op([{op:'page.add', parent: parent || null, section: section || 'main', title: 'Neue Seite'}], 'Seite angelegt');
+  async function addPage(parent, section, index){
+    const o = {op:'page.add', parent: parent || null, section: section || 'main', title: 'Neue Seite'};
+    if(index !== undefined) o.index = index;
+    const d = await op([o], 'Seite angelegt');
     if(d && d.page){ sel = {page: d.page, block: null}; setRoute(); pendingCenter = d.page; G().view(); const i = $('#smTitle'); if(i){ i.focus(); i.select() } }
   }
   async function addBlock(page){
@@ -437,6 +439,11 @@ window.Sitemap = (() => {
     if(d.smselblock) return select(sel.page, d.smselblock);
     if(d.smaddblock !== undefined && isAdmin()) return addBlock(d.smaddblock);
     if(d.smaddpage !== undefined && isAdmin()) return addPage(d.smaddpage || null, d.section);
+    if(d.smaddchild && isAdmin()){ const p = g.byId[d.smaddchild]; return addPage(p === visualRoot(g.PAGES) ? null : p.id, p.section) }
+    if(d.smaddsib && isAdmin()){
+      const p = g.byId[d.smaddsib], sib = g.PAGES.filter(x => x.parent === p.parent && x.section === p.section);
+      return addPage(p.parent, p.section, sib.indexOf(p) + 1);
+    }
     if(d.smdelpage){ const p = g.byId[d.smdelpage]; if(confirm(`Seite „${p.title}“ löschen?`)){ sel = {page: p.parent, block: null}; setRoute(); op([{op:'page.delete', id: p.id}], 'Seite gelöscht') } return }
     if(d.smpcolor !== undefined) return op([{op:'page.update', id: sel.page, color: d.smpcolor}]);
     if(d.smbcolor !== undefined) return op([{op:'block.update', id: sel.block, color: d.smbcolor}]);

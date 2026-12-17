@@ -2,7 +2,7 @@
    so lässt sich gleichzeitiges Arbeiten mit zwei Tabs ausprobieren. */
 (() => {
   const BASE = window.__BASE__;
-  const K = 'gtg-sm-preview-';
+  const K = window.__MOCK_PREFIX__ || 'gtg-sm-preview-';
   const SYS = ['imprint','data-security','whistleblower','terms','cookies','404'];
   const now = () => Date.now();
   const get = (k, d) => { try{ const v = localStorage.getItem(K+k); return v ? JSON.parse(v) : d }catch(e){ return d } };
@@ -46,7 +46,8 @@
   }
   function loadMap(e){
     let m = get('map', null);
-    if(!m) m = {v: 0, at: 0, by: '', pages: BASE.map(p => ({id: p.id, title: p.title, parent: p.parent || null, section: SYS.includes(p.id) ? 'footer' : 'main', blocks: p.blocks.map(b => ({id: b.id}))}))};
+    if(!m) m = {v: 0, at: 0, by: '', pages: BASE.length ? BASE.map(p => ({id: p.id, title: p.title, parent: p.parent || null, section: SYS.includes(p.id) ? 'footer' : 'main', blocks: p.blocks.map(b => ({id: b.id}))}))
+      : [{id: 'home', title: 'Startseite', parent: null, section: 'main', blocks: [], created: true}]};
     m.bg = Object.assign({type: 'room', color: '#3a3d40', image: '', dim: .35, cards: 'light'}, m.bg || {}); m.assets = m.assets || [];
     return reconcile(m, e);
   }

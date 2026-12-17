@@ -15,7 +15,7 @@ rep('<button class="btn" id="out" title="Abmelden">Abmelden</button>',
     '<button class="btn" id="out" title="Abmelden">Abmelden</button><span class="role" role="group" aria-label="Ansicht testen als"><button data-role="vogele" title="Darf Struktur, Farben und Hintergrund ändern">Admin</button><button data-role="gtg" title="Sieht alles, kann nur Texte zu Blöcken hinterlegen">Kunde</button></span><button class="btn" id="resetDemo" title="Alle Änderungen dieser Testversion verwerfen">Zurücksetzen</button>')
 boot = """<script>
 {
-  const K = 'gtg-sm-preview-';
+  const K = 'gtg-smb-';
   // Jede nicht-Sitemap-Adresse führt zurück in die Sitemap
   const fix = () => { const r = decodeURIComponent(location.hash.slice(1)).split('/'); if(r[0] !== 'sitemap') history.replaceState(null, '', '#sitemap' + (r[0] && r[0] !== 'changes' ? '/' + r[0] + (r[1] ? '/' + r[1] : '') : '')) };
   fix(); window.addEventListener('hashchange', fix, true);
@@ -30,6 +30,10 @@ boot = """<script>
 }
 </script>"""
 rep('<script src="sitemap.js">', '<script src="sitemap.js">') if False else None
+# Leerer Start: keine vorgebauten Seiten, nur „Startseite“; eigener Speicher, getrennt von der Vorschau
+import re
+h, n = re.subn(r'<script>window\.__BASE__=.*?</script>', lambda m: '<script>window.__BASE__=[];window.__MOCK_PREFIX__="gtg-smb-";window.confirm=()=>true;window.prompt=()=>null;</script>', h, count=1, flags=re.S)
+assert n == 1
 h = h.replace('<script>window.__BASE__=', boot + '\n<script>window.__BASE__=', 1)
 open(os.path.join(OUT, 'sitemap-builder.html'),'w').write(h)
 print(len(h))
