@@ -9,6 +9,32 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+// Guard-Kopf für Dateien, die nicht direkt abrufbar sein dürfen: Wird eine solche .php-Datei
+// direkt aufgerufen, antwortet der Server mit 404 und liest den Rest gar nicht erst ein.
+// So sind Sitzungen und Anhänge auch ohne .htaccess (z. B. reines nginx) geschützt.
+const BIN_GUARD = "<?php http_response_code(404); exit; __halt_compiler();\n";
+/* Sitzungen als data/sessions/sess_<id>.php mit Guard-Kopf (statt PHP-Standarddateien ohne Schutz). */
+final class GuardedSessions implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface {
+    private string $dir;
+    public function __construct(string $dir) { $this->dir = $dir; }
+    private function path(string $id): string { return $this->dir . '/sess_' . preg_replace('/[^A-Za-z0-9,-]/', '', $id) . '.php'; }
+    public function open($path, $name): bool { return true; }
+    public function close(): bool { return true; }
+    #[\ReturnTypeWillChange]
+    public function read($id) { $raw = @file_get_contents($this->path($id)); return $raw === false ? '' : (string)substr($raw, strlen(BIN_GUARD)); }
+    public function write($id, $data): bool {
+        $f = $this->path($id);
+        if ($data === '' && !is_file($f)) return true; // keine leeren Sitzungen für Besucher ohne Anmeldung anlegen
+        return @file_put_contents("$f.tmp", BIN_GUARD . $data) !== false && @rename("$f.tmp", $f);
+    }
+    public function destroy($id): bool { @unlink($this->path($id)); return true; }
+    public function validateId($id): bool { return is_file($this->path($id)); }
+    public function updateTimestamp($id, $data): bool { $f = $this->path($id); return !is_file($f) || @touch($f); }
+    #[\ReturnTypeWillChange]
+    public function gc($max) { $n = 0; foreach (glob($this->dir . '/sess_*') ?: [] as $f) if (filemtime($f) < time() - $max && @unlink($f)) $n++; return $n; }
+}
+
+
 $cfgFile = __DIR__ . '/config.php';
 if (!is_file($cfgFile)) fail(500, 'config.php fehlt – bitte config.sample.php nach config.php kopieren und Passwörter eintragen.');
 $cfg = require $cfgFile;
@@ -19,9 +45,14 @@ foreach ($USERS as $u => $pw) if (strlen((string)$pw) < 10 || stripos((string)$p
 if (!$USERS) fail(500, 'In config.php sind keine Benutzer eingetragen.');
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+// Nur über HTTPS (lokal zum Testen auch über http://localhost)
+$local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+if (!$https && !$local && ($cfg['require_https'] ?? true)) fail(403, 'Der Editor ist nur über https:// erreichbar.');
+if ($https) header('Strict-Transport-Security: max-age=31536000');
+
 $sessDir = __DIR__ . '/data/sessions';
 if (!is_dir($sessDir)) @mkdir($sessDir, 0770, true);
-if (is_dir($sessDir) && is_writable($sessDir)) session_save_path($sessDir);
+if (is_dir($sessDir) && is_writable($sessDir)) session_set_save_handler(new GuardedSessions($sessDir), true);
 ini_set('session.gc_maxlifetime', '43200');
 ini_set('session.use_strict_mode', '1');
 session_name('gtgtexte');
@@ -57,6 +88,10 @@ const MAX_UPLOAD = 25 * 1048576;
 const FILE_TYPES = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp',
     'pdf' => 'application/pdf', 'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
 $GUARD = "<?php http_response_code(404); exit; ?>\n";
+if (!is_file("$DATA/.guarded-v2")) {
+    $ml = fopen("$DATA/.lock", 'c');
+    if ($ml && flock($ml, LOCK_EX)) { migrateFiles(); @touch("$DATA/.guarded-v2"); flock($ml, LOCK_UN); }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if ($action === 'state') out(['pages' => readGuarded("$DATA/base.php", []), 'edits' => objEdits(readEdits()), 'now' => now(), 'user' => $USER, 'admin' => $IS_ADMIN]);
@@ -66,17 +101,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $fid = (string)($_GET['id'] ?? '');
         $e = readEdits(); $meta = null;
         foreach ($e['files'] as $list) foreach ($list as $f) if ($f['id'] === $fid) $meta = $f;
-        $path = "$DATA/files/" . basename($fid);
-        if (!$meta || !preg_match('/^[a-f0-9]{24}$/', $fid) || !is_file($path)) fail(404, 'Datei nicht gefunden');
+        if (!$meta || !preg_match('/^[a-f0-9]{24}$/', $fid)) fail(404, 'Datei nicht gefunden');
+        $path = "$DATA/files/$fid.php"; $skip = strlen(BIN_GUARD);
+        if (!is_file($path)) { $path = "$DATA/files/$fid"; $skip = 0; } // alte Ablage ohne Guard
+        if (!is_file($path)) fail(404, 'Datei nicht gefunden');
         $ext = strtolower(pathinfo($meta['name'], PATHINFO_EXTENSION));
         $img = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true);
         header_remove('Content-Type');
         header('Content-Type: ' . (FILE_TYPES[$ext] ?? 'application/octet-stream'));
-        header('Content-Length: ' . filesize($path));
+        header('Content-Length: ' . (filesize($path) - $skip));
         header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox");
         $fn = str_replace(['"', '\\', "\r", "\n"], '', $meta['name']);
         header(($img && !isset($_GET['download']) ? 'Content-Disposition: inline' : 'Content-Disposition: attachment') . '; filename="' . $fn . '"; filename*=UTF-8\'\'' . rawurlencode($meta['name']));
-        readfile($path);
+        $fh = fopen($path, 'rb'); fseek($fh, $skip); fpassthru($fh); fclose($fh);
         exit;
     }
     fail(400, 'Unbekannte Aktion');
@@ -160,7 +197,7 @@ switch ($action) {
         if ($up['size'] > MAX_UPLOAD) fail(400, 'Datei ist größer als ' . round(MAX_UPLOAD / 1048576) . ' MB.');
         if (!is_dir("$DATA/files") && !mkdir("$DATA/files", 0770, true)) fail(500, 'Ordner data/files konnte nicht angelegt werden.');
         $fid = bin2hex(random_bytes(12));
-        if (!move_uploaded_file($up['tmp_name'], "$DATA/files/$fid")) fail(500, 'Datei konnte nicht gespeichert werden.');
+        if (!is_uploaded_file($up['tmp_name']) || !writeBinGuarded("$DATA/files/$fid.php", $up['tmp_name'])) fail(500, 'Datei konnte nicht gespeichert werden.');
         $edits['files'][$id][] = ['id' => $fid, 'name' => $name, 'size' => (int)$up['size'], 'at' => now(), 'by' => $by];
         logIt('attach', $id, $blk['page'], $blk['label'], '', $name, $by);
         break;
@@ -172,7 +209,7 @@ switch ($action) {
         if (count($keep) === count($list)) fail(404, 'Datei nicht gefunden');
         $gone = array_values(array_filter($list, fn($f) => $f['id'] === $fid))[0];
         if ($keep) $edits['files'][$id] = $keep; else unset($edits['files'][$id]);
-        @rename("$DATA/files/$fid", "$DATA/files/$fid.deleted");
+        @rename("$DATA/files/$fid.php", "$DATA/files/$fid.deleted.php");
         $blk = $baseBlocks[$id] ?? ($edits['added'][$id] ?? ['page' => '', 'label' => $id]);
         logIt('unattach', $id, $blk['page'], $blk['label'], $gone['name'], '', $by);
         break;
@@ -200,6 +237,26 @@ function dailyBackup(): void {
         foreach (glob("$old/*") ?: [] as $f) @unlink($f);
         @rmdir($old);
     }
+}
+/* Anhänge mit Guard-Kopf speichern: data/files/<id>.php */
+function writeBinGuarded(string $dest, string $src): bool {
+    $in = @fopen($src, 'rb'); if (!$in) return false;
+    $tmp = "$dest.tmp"; $out = @fopen($tmp, 'wb');
+    if (!$out) { fclose($in); return false; }
+    $ok = fwrite($out, BIN_GUARD) !== false && stream_copy_to_stream($in, $out) !== false;
+    fclose($in); fclose($out);
+    if (!$ok || !rename($tmp, $dest)) { @unlink($tmp); return false; }
+    return true;
+}
+/* Einmalige Umstellung: Anhänge aus der alten Ablage (ohne Guard) in geschützte .php-Dateien
+ * überführen und alte Sitzungsdateien ohne Guard entfernen. */
+function migrateFiles(): void {
+    global $DATA;
+    foreach (glob("$DATA/files/*") ?: [] as $f) {
+        if (!preg_match('/^([a-f0-9]{24})(\.deleted)?$/', basename($f), $m)) continue;
+        if (writeBinGuarded("$DATA/files/{$m[1]}" . ($m[2] ?? '') . '.php', $f)) @unlink($f);
+    }
+    foreach (glob("$DATA/sessions/sess_*") ?: [] as $f) if (substr($f, -4) !== '.php') @unlink($f);
 }
 
 function now(): int { return (int)round(microtime(true) * 1000); }

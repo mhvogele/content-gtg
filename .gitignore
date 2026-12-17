@@ -6,6 +6,8 @@ editor/data/history.php
 editor/data/sessions/
 editor/data/files/
 editor/data/backups/
+editor/data/.lock
+editor/data/.guarded-v2
 *.tmp
 .DS_Store
 __pycache__/

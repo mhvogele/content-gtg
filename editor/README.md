@@ -22,6 +22,14 @@ Inhalt beim Packen: aktueller Stand des Claude-Editors „GTG Website-Texte“ (
 
 Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu laden. Der Text muss bleiben.
 
+Sperren prüfen (alle müssen 403 oder 404 liefern, die letzte Zeile 301 auf https):
+
+```sh
+for p in config.php data/ data/base.php data/edits.php data/history.php data/files/ data/sessions/ README.md .user.ini; do
+  printf '%-20s ' "$p"; curl -s -o /dev/null -w '%{http_code}\n' "https://ihre-domain.de/gtg-texte/$p"; done
+curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' http://ihre-domain.de/gtg-texte/
+```
+
 ## Sicherheit
 
 - Ohne Anmeldung liefert die Seite keine Texte aus und nimmt keine Änderungen an. Falsche Passwörter werden verzögert beantwortet.
@@ -30,7 +38,8 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 - Im Änderungsprotokoll steht der angemeldete Benutzer (`gtg` oder `vogele`).
 - `vogele` ist Admin (in `config.php` über `admins` änderbar): Nur Admins sehen den kompletten Änderungsverlauf und können „Änderungen markieren“ ausschalten. Für alle anderen sind Änderungen immer markiert.
 - Gespeicherte Texte werden auf dem Server bereinigt (nur Absätze, Überschriften, Listen, Fett/Kursiv/Unterstrichen). Anhänge sind nur nach Anmeldung abrufbar; erlaubt sind nur Bilder, PDF und Word.
-- Die Daten in `data/` sind als `.php`-Dateien mit Sperrkopf gespeichert und zusätzlich per `.htaccess` gesperrt. Sie sind also auch auf nginx-Servern nicht direkt abrufbar.
+- Alles in `data/` (Texte, Änderungen, Verlauf, Sicherungen, Anmelde-Sitzungen und Anhänge) liegt als `.php`-Datei mit Sperrkopf vor und ist zusätzlich per `.htaccess` gesperrt. Ein direkter Aufruf liefert immer 404, auch auf Servern ohne `.htaccess` (z. B. reines nginx). Anhänge und Sitzungen aus älteren Versionen werden beim ersten Aufruf nach dem Update automatisch umgestellt.
+- Der Editor läuft nur über HTTPS: `.htaccess` leitet `http://` auf `https://` um (mit HSTS), und die API lehnt unverschlüsselte Aufrufe ab. Meldet ein Server HTTPS nicht korrekt, lässt sich das in `config.php` mit `'require_https' => false` abschalten.
 - Seiten sind auf `noindex` gesetzt; `robots.txt` sperrt Suchmaschinen.
 - Zugang entziehen: Passwort in `config.php` ändern. Statt Klartext kann dort auch ein Hash stehen (`php -r 'echo password_hash("geheim", PASSWORD_DEFAULT);'`).
 - Für zusätzlichen Schutz kann man in Plesk für den Ordner einen Passwortschutz („Passwortgeschützte Verzeichnisse“) aktivieren.
@@ -64,8 +73,8 @@ Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
 | `data/base.php` | Ausgangstexte |
 | `data/edits.php` | Änderungen (entsteht beim ersten Speichern) |
 | `data/history.php` | Protokoll aller Änderungen |
-| `data/sessions/` | Anmelde-Sitzungen (entsteht automatisch) |
-| `data/files/` | Hochgeladene Anhänge (entsteht automatisch) |
+| `data/sessions/` | Anmelde-Sitzungen, geschützt als `.php` (entsteht automatisch) |
+| `data/files/` | Hochgeladene Anhänge, geschützt als `.php` (entsteht automatisch) |
 | `.user.ini` | Upload-Limit 25 MB |
 | `commissioner-latin.woff2` | Schrift (Commissioner, OFL) |
 | `vogele-v.svg`, `vogele-v-schwarz.svg` | VOGELE-V weiß (Oberfläche) und schwarz (Favicon, PDF) |
