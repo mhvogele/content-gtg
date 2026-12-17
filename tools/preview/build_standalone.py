@@ -6,7 +6,7 @@ rep('<title>Website-Texte GTG · VOGELE – Sitemap-Vorschau</title>', '<title>S
 rep('content="Browser-Vorschau eines Content-Editors mit Sitemap-Ansicht:', 'content="Sitemap-Builder zum Testen ohne Anmeldung:')
 rep("const me = () => sessionStorage.getItem(K+'user') || '';", "const me = () => sessionStorage.getItem(K+'user') || 'vogele';")
 css = """<style>
-#segT,#chgBtn,#exp,#out,#helpBtn,#undoBtn,.smside a.btn[href]:not([href^="#sitemap"]),.smside .smblk .att{display:none!important}
+#segT,#chgBtn,#exp,#out,#helpBtn,#undoBtn,.smside a.btn[href]:not([href^="#sitemap"]){display:none!important}
 .role{display:inline-flex;border:1px solid #ffffff2e}.role button{background:transparent;border:0;color:#9b9c9b;padding:9px 14px;min-height:42px;font:inherit;font-weight:600;cursor:pointer}.role button.on{background:#fff;color:#000}
 #resetDemo{white-space:nowrap}
 </style>"""
