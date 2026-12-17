@@ -111,11 +111,11 @@ label.l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
 .legend .ins{background:linear-gradient(transparent 62%,#f0e60b8c 62%);color:var(--on)}
 body:not(.admin) .adm{display:none!important}
 /* Anleitung */
-.modal{position:fixed;inset:0;background:#000b;z-index:20;display:grid;place-items:center;padding:16px;overflow:auto}
-.modal .card{background:var(--paper);color:var(--ink);max-width:680px;width:100%;padding:34px 36px 30px;box-shadow:0 30px 80px #000;position:relative}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;padding:16px;overflow:auto}
+.modal .card{margin:auto;background:var(--paper);color:var(--ink);max-width:720px;width:100%;padding:30px 36px 26px;box-shadow:0 30px 80px #000;position:relative}
 .modal h2{font-size:clamp(26px,3.4vw,34px);line-height:1.08;font-weight:800;margin:0 0 10px}
 .modal h2::after{content:"...";display:block;font-size:20px;line-height:.4;letter-spacing:.12em;color:var(--mut);margin-top:10px}
-.modal .lead{font-size:17px;margin:0 0 18px}
+.modal .lead{font-size:16px;margin:0 0 16px}
 .modal ol{list-style:none;margin:0 0 24px;padding:0;counter-reset:s}
 .modal li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}
 .modal li::before{content:counter(s);width:26px;height:26px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;grid-row:span 2}
