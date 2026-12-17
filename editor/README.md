@@ -26,6 +26,7 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 
 - Ohne Anmeldung liefert die Seite keine Texte aus und nimmt keine Änderungen an. Falsche Passwörter werden verzögert beantwortet.
 - Die Anmeldung gilt bis zum Schließen des Browsers oder bis **Abmelden** (Session-Cookie, nur für diesen Ordner, HttpOnly, SameSite=Strict).
+- Beim ersten Anmelden erscheint eine kurze Anleitung; über **?** in der Kopfzeile lässt sie sich jederzeit wieder öffnen.
 - Im Änderungsprotokoll steht der angemeldete Benutzer (`gtg` oder `vogele`).
 - `vogele` ist Admin (in `config.php` über `admins` änderbar): Nur Admins sehen den kompletten Änderungsverlauf und können „Änderungen markieren“ ausschalten. Für alle anderen sind Änderungen immer markiert.
 - Gespeicherte Texte werden auf dem Server bereinigt (nur Absätze, Überschriften, Listen, Fett/Kursiv/Unterstrichen). Anhänge sind nur nach Anmeldung abrufbar; erlaubt sind nur Bilder, PDF und Word.
