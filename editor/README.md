@@ -70,4 +70,4 @@ Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
 | `commissioner-latin.woff2` | Schrift (Commissioner, OFL) |
 | `vogele-v.svg`, `vogele-v-schwarz.svg` | VOGELE-V weiß (Oberfläche) und schwarz (Favicon, PDF) |
 
-**Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup.
+**Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup. Zusätzlich legt der Editor automatisch einmal am Tag, vor der ersten Änderung, eine Kopie von Texten, Änderungen und Verlauf in `data/backups/JJJJ-MM-TT/` an (die letzten 60 Tage bleiben). Ein Cronjob ist dafür nicht nötig. Zum Zurückspielen `edits.php` und `history.php` aus dem gewünschten Tagesordner nach `data/` kopieren.

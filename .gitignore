@@ -5,6 +5,7 @@ editor/data/edits.php
 editor/data/history.php
 editor/data/sessions/
 editor/data/files/
+editor/data/backups/
 *.tmp
 .DS_Store
 __pycache__/
