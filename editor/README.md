@@ -52,7 +52,7 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 - Alle Seiten als Baum mit ihren Blöcken. Ziehen mit der Maus verschiebt die Ansicht, Mausrad scrollt, Strg/⌘ + Mausrad zoomt. Unten: Zoom, **Einpassen**, **Nur Seiten** (Blöcke ausblenden), **Ansicht teilen** (kopiert einen Link genau auf die gewählte Seite oder den gewählten Block).
 - Klick auf eine Seite oder einen Block öffnet rechts die Details. **Seite bearbeiten** bzw. Doppelklick führt in den Texteditor. Den Text eines Blocks kann jeder direkt in der Sitemap bearbeiten und Dateien anhängen (gleicher Editor, gleiches Protokoll).
 - **Nur Admins** (`admins` in `config.php`, Standard `vogele`) dürfen die Struktur ändern; der Server prüft das:
-  - Seiten an der Kopfzeile ziehen: auf eine Seite = darunter einhängen, an den linken/rechten Rand einer Seite = daneben einreihen, auf „Footer-Seiten“ = in den Footer.
+  - Seiten an der Kopfzeile ziehen: auf eine Seite = darunter einhängen, an den linken/rechten Rand einer Seite = daneben einreihen, auf „Legal / Rechtliches“ = in diesen Bereich.
   - Blöcke innerhalb einer Seite und zwischen Seiten ziehen.
   - **+ Seite**, **+ Unterseite**, **+ Block**, Seiten- und Blocknamen ändern, Farben aus einer entsättigten Palette für Kopfzeilen und Blöcke.
   - Selbst angelegte, leere Seiten lassen sich löschen; Seiten mit vorbereiteten Texten nur verschieben.

@@ -9,7 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-// Seiten, die in der Sitemap anfangs unter „Footer-Seiten“ stehen
+// Seiten, die in der Sitemap anfangs unter „Legal / Rechtliches“ stehen
 const MAP_SYS = ['imprint', 'data-security', 'whistleblower', 'terms', 'cookies', '404'];
 $cfgFile = __DIR__ . '/config.php';
 if (!is_file($cfgFile)) fail(500, 'config.php fehlt – bitte config.sample.php nach config.php kopieren und Passwörter eintragen.');
@@ -398,7 +398,7 @@ function mapOps(array $ops, string $by): void {
                 $pg['section'] = $parent !== null ? $map['pages'][mapPageIdx($map, $parent)]['section'] : (($op['section'] ?? $pg['section']) === 'footer' ? 'footer' : 'main');
                 placePage($map, $pg, (int)($op['index'] ?? 9999));
                 logIt('map', $id, $id, $pg['title'], $old ? 'unter „' . pageTitle($old) . '“' : 'oberste Ebene',
-                    'Seite „' . $pg['title'] . '“ verschoben ' . ($parent ? 'unter „' . pageTitle($parent) . '“' : ($pg['section'] === 'footer' ? 'in die Footer-Seiten' : 'auf die oberste Ebene')), $by);
+                    'Seite „' . $pg['title'] . '“ verschoben ' . ($parent ? 'unter „' . pageTitle($parent) . '“' : ($pg['section'] === 'footer' ? 'nach „Legal / Rechtliches“' : 'auf die oberste Ebene')), $by);
                 break;
             }
             case 'page.update': {

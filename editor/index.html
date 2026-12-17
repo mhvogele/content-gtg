@@ -297,7 +297,7 @@ const isImg = n => /\.(jpe?g|png|gif|webp)$/i.test(n);
 function tree(){
   const cur = current();
   const item = p => `<a href="#${p.id}" class="l${Math.min(depth(p),2)}${p.id===cur?' on':''}"><span>${esc(p.title)}</span>${openCount(p)?`<span class="n" title="Offene Fragen" aria-label="Offene Fragen">!</span>`:''}</a>`;
-  $('#tree').innerHTML = `<h3><a class="sm" href="#sitemap/${esc(cur)}" title="Diese Seite in der Sitemap zeigen">Sitemap</a></h3>` + PAGES.filter(p=>p.section!=='footer').map(item).join('') + '<h3>Footer-Seiten</h3>' + PAGES.filter(p=>p.section==='footer').map(item).join('')
+  $('#tree').innerHTML = `<h3><a class="sm" href="#sitemap/${esc(cur)}" title="Diese Seite in der Sitemap zeigen">Sitemap</a></h3>` + PAGES.filter(p=>p.section!=='footer').map(item).join('') + '<h3>Legal / Rechtliches</h3>' + PAGES.filter(p=>p.section==='footer').map(item).join('')
     + (admin ? `<h3>Verlauf</h3><a href="#changes"${cur==='changes'?' class="on"':''}><span>Alle Änderungen</span></a>` : '');
   $('#mob').innerHTML = PAGES.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${'  '.repeat(depth(p))}${esc(p.title)}</option>`).join('') + (admin ? `<option value="changes"${cur==='changes'?' selected':''}>Alle Änderungen</option>` : '');
 }

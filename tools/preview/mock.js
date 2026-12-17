@@ -85,7 +85,7 @@
         const old = pg.parent; m.pages.splice(k, 1); pg.parent = parent;
         pg.section = parent ? m.pages[pageIdx(m, parent)].section : (op.section === 'footer' ? 'footer' : 'main');
         place(m, pg, op.index ?? 9999);
-        log('map', id, id, pg.title, old ? `unter „${title(old)}“` : 'oberste Ebene', `Seite „${pg.title}“ verschoben ` + (parent ? `unter „${title(parent)}“` : pg.section === 'footer' ? 'in die Footer-Seiten' : 'auf die oberste Ebene'), by);
+        log('map', id, id, pg.title, old ? `unter „${title(old)}“` : 'oberste Ebene', `Seite „${pg.title}“ verschoben ` + (parent ? `unter „${title(parent)}“` : pg.section === 'footer' ? 'nach „Legal / Rechtliches“' : 'auf die oberste Ebene'), by);
       } else if(op.op === 'page.update'){
         const p = m.pages[pageIdx(m, id)], old = p.title;
         if(op.title != null) p.title = op.title.trim().slice(0, 120) || old;

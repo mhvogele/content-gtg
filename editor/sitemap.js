@@ -143,7 +143,7 @@ window.Sitemap = (() => {
     $('#smworld').classList.toggle('searching', !!hits);
     const foot = pages.filter(p => p.section === 'footer');
     cards.innerHTML = pages.map(p => cardHTML(p, hits)).join('')
-      + `<div class="smband" id="smband"><span>Footer-Seiten</span>${isAdmin() ? '<button data-smaddpage="" data-section="footer">+ Footer-Seite</button>' : ''}</div>`;
+      + `<div class="smband" id="smband"><span>Legal / Rechtliches</span>${isAdmin() ? '<button data-smaddpage="" data-section="footer">+ Rechtliche Seite</button>' : ''}</div>`;
     const H = {};
     for(const el of cards.querySelectorAll('.pc')) H[el.dataset.page] = el.offsetHeight;
     // Baum-Layout: Kinder mittig unter dem Elternteil, Home als Wurzel der Hauptnavigation
@@ -364,7 +364,7 @@ window.Sitemap = (() => {
     if(!p){ side.hidden = true; side.innerHTML = ''; return }
     side.hidden = false;
     const chain = []; let c = p; while(c.parent && g.byId[c.parent]){ c = g.byId[c.parent]; chain.unshift(c) }
-    const crumb = `<div class="crumb">${p.section === 'footer' ? 'Footer · ' : ''}${chain.map(x => `<a href="#sitemap/${esc(x.id)}">${esc(x.title)}</a> › `).join('')}${esc(p.title)}</div>`;
+    const crumb = `<div class="crumb">${p.section === 'footer' ? 'Legal · ' : ''}${chain.map(x => `<a href="#sitemap/${esc(x.id)}">${esc(x.title)}</a> › `).join('')}${esc(p.title)}</div>`;
     const bl = g.blocksOf(p);
     const b = sel.block ? bl.find(x => x.id === sel.block) : null;
     if(sel.block && !b){ sel.block = null; setRoute() }
