@@ -90,6 +90,7 @@ $by = $name !== '' ? "$name ($USER)" : $USER;
 
 $lock = fopen("$DATA/.lock", 'c');
 if (!$lock || !flock($lock, LOCK_EX)) fail(500, 'Speicher ist gesperrt – bitte erneut versuchen.');
+dailyBackup();
 $edits = readEdits();
 $base = readGuarded("$DATA/base.php", []);
 $baseBlocks = [];
@@ -183,6 +184,24 @@ flock($lock, LOCK_UN);
 out(['ok' => true, 'edits' => objEdits($edits), 'now' => now()]);
 
 /* ---------- Hilfsfunktionen ---------- */
+/* Tägliche Sicherung: vor der ersten Änderung eines Tages wird der Stand nach
+ * data/backups/JJJJ-MM-TT/ kopiert (Texte, Änderungen, Verlauf und die Liste der Anhänge).
+ * Die Anhänge selbst werden nie gelöscht, nur umbenannt, und brauchen daher keine Kopie.
+ * Es bleiben die letzten 60 Tagesstände; ältere werden entfernt. */
+function dailyBackup(): void {
+    global $DATA, $GUARD;
+    $dir = "$DATA/backups/" . date('Y-m-d');
+    if (is_dir($dir)) return;
+    if (!@mkdir($dir, 0770, true)) return;
+    foreach (['base.php', 'edits.php', 'history.php'] as $f) if (is_file("$DATA/$f")) @copy("$DATA/$f", "$dir/$f");
+    $all = glob("$DATA/backups/*", GLOB_ONLYDIR) ?: [];
+    sort($all);
+    foreach (array_slice($all, 0, max(0, count($all) - 60)) as $old) {
+        foreach (glob("$old/*") ?: [] as $f) @unlink($f);
+        @rmdir($old);
+    }
+}
+
 function now(): int { return (int)round(microtime(true) * 1000); }
 function clip(string $s, int $n): string { return mb_substr($s, 0, $n); }
 function out(array $d): void { echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
