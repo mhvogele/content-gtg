@@ -50,7 +50,7 @@ body.smode .toast{bottom:84px}
 .pres{display:inline-flex;gap:2px}.pres b{width:22px;height:22px;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#000;text-transform:uppercase;font-weight:800;box-shadow:0 0 0 1px #0006}
 .bk i.ty{color:inherit}
 /* Footer-Bereich */
-.smband{position:absolute;left:0;height:54px;align-items:flex-start;border-top:1px dashed var(--line);display:flex;align-items:center;gap:12px;padding-top:10px;color:var(--bandink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.smband{position:absolute;left:0;height:54px;white-space:nowrap;align-items:flex-start;border-top:1px dashed var(--line);display:flex;align-items:center;gap:12px;padding-top:10px;color:var(--bandink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .smband button{background:transparent;border:1px solid var(--line);color:inherit;font:inherit;font-size:11px;padding:4px 10px;cursor:pointer;letter-spacing:.06em}
 .smband button:hover{border-color:currentColor}
 .smband.dropin{background:#f0e60b22;outline:2px dashed #f0e60b}
