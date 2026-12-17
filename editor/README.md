@@ -45,7 +45,20 @@ Prüfen: Link öffnen, anmelden, einen Block bearbeiten, speichern, Seite neu la
 - **Block entfernen** blendet einen Block aus; **Wiederherstellen** holt ihn zurück.
 - **Änderungen** zeigt alle Änderungen mit Vorher/Nachher.
 - Text, der vom Originaltext abweicht, ist gelb unterlegt, neue Blöcke haben links einen gelben Strich. Admins können das über „Änderungen markieren“ unter dem Seitentitel abschalten.
-- Links in der Navigation führt „Sitemap ↗“ zur Sitemap in Octopus.
+- Oben schaltet **Texte | Sitemap** zwischen Editor und Sitemap um. „Sitemap“ in der Seitenleiste und „In der Sitemap zeigen“ auf jeder Seite springen direkt zur passenden Karte.
+
+### Sitemap
+
+- Alle Seiten als Baum mit ihren Blöcken. Ziehen mit der Maus verschiebt die Ansicht, Mausrad scrollt, Strg/⌘ + Mausrad zoomt. Unten: Zoom, **Einpassen**, **Nur Seiten** (Blöcke ausblenden), **Ansicht teilen** (kopiert einen Link genau auf die gewählte Seite oder den gewählten Block).
+- Klick auf eine Seite oder einen Block öffnet rechts die Details. **Seite bearbeiten** bzw. Doppelklick führt in den Texteditor. Den Text eines Blocks kann jeder direkt in der Sitemap bearbeiten und Dateien anhängen (gleicher Editor, gleiches Protokoll).
+- **Nur Admins** (`admins` in `config.php`, Standard `vogele`) dürfen die Struktur ändern; der Server prüft das:
+  - Seiten an der Kopfzeile ziehen: auf eine Seite = darunter einhängen, an den linken/rechten Rand einer Seite = daneben einreihen, auf „Footer-Seiten“ = in den Footer.
+  - Blöcke innerhalb einer Seite und zwischen Seiten ziehen.
+  - **+ Seite**, **+ Unterseite**, **+ Block**, Seiten- und Blocknamen ändern, Farben aus einer entsättigten Palette für Kopfzeilen und Blöcke.
+  - Selbst angelegte, leere Seiten lassen sich löschen; Seiten mit vorbereiteten Texten nur verschieben.
+  - **Hintergrund**: Raum (dunkel), Hell, Farbe (Palette oder eigene Farbe), eigenes Bild (mit Abdunkeln), Karten hell oder dunkel. Gilt für alle Nutzer.
+- Die Sitemap bestimmt Reihenfolge und Verschachtelung auch in der Seitenleiste des Editors und im Word/PDF-Export.
+- **Gemeinsam arbeiten:** Die Ansicht gleicht sich alle paar Sekunden ab (Sitemap alle 4 s, Texte alle 12 s). Oben stehen Kürzel aller, die gerade angemeldet sind; ein Klick springt dorthin, wo die Person gerade ist. In der Sitemap zeigen Kürzel an Seiten und Blöcken, wer wo ist und wer gerade schreibt; im Editor steht „… schreibt gerade“ am Block.
 - **Export ▾ → Word** lädt alle Texte als HTML-Datei, die sich direkt in Word öffnen lässt.
 - **Export ▾ → PDF** öffnet den Druckdialog mit allen Texten (Deckblatt, eine Seite pro Website-Seite); dort „Als PDF speichern“ wählen.
 - Wenn zwei Personen denselben Block gleichzeitig bearbeiten, warnt der Editor den Zweiten, statt still zu überschreiben.
@@ -59,15 +72,18 @@ Text in `[eckigen Klammern]` wird gelb als offener Punkt markiert.
 | Datei | Zweck |
 |---|---|
 | `index.html` | Editor-Oberfläche |
+| `sitemap.js`, `sitemap.css` | Sitemap-Ansicht |
 | `api.php` | Laden und Speichern |
 | `config.sample.php` | Vorlage: nach `config.php` kopieren, Passwörter eintragen (config.php nicht einchecken) |
 | `data/base.php` | Ausgangstexte |
 | `data/edits.php` | Änderungen (entsteht beim ersten Speichern) |
 | `data/history.php` | Protokoll aller Änderungen |
+| `data/sitemap.php` | Struktur der Sitemap: Seiten, Reihenfolge, Blockzuordnung, Farben, Hintergrund (entsteht bei der ersten Änderung) |
+| `data/presence.php` | Wer gerade online ist (nur die letzten Sekunden) |
 | `data/sessions/` | Anmelde-Sitzungen (entsteht automatisch) |
 | `data/files/` | Hochgeladene Anhänge (entsteht automatisch) |
 | `.user.ini` | Upload-Limit 25 MB |
 | `commissioner-latin.woff2` | Schrift (Commissioner, OFL) |
 | `vogele-v.svg`, `vogele-v-schwarz.svg` | VOGELE-V weiß (Oberfläche) und schwarz (Favicon, PDF) |
 
-**Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup. Zusätzlich legt der Editor automatisch einmal am Tag, vor der ersten Änderung, eine Kopie von Texten, Änderungen und Verlauf in `data/backups/JJJJ-MM-TT/` an (die letzten 60 Tage bleiben). Ein Cronjob ist dafür nicht nötig. Zum Zurückspielen `edits.php` und `history.php` aus dem gewünschten Tagesordner nach `data/` kopieren.
+**Sicherung:** Der Ordner `data/` enthält alles. Ihn herunterzuladen genügt als Backup. Zusätzlich legt der Editor automatisch einmal am Tag, vor der ersten Änderung, eine Kopie von Texten, Änderungen, Verlauf und Sitemap in `data/backups/JJJJ-MM-TT/` an (die letzten 60 Tage bleiben). Ein Cronjob ist dafür nicht nötig. Zum Zurückspielen `edits.php` und `history.php` aus dem gewünschten Tagesordner nach `data/` kopieren.
